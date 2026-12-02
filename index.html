@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOLLI Spring 2027 — Course Catalog</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; font-size: 13px; color: #1a1a1a; background: #fff; padding: 24px 28px; max-width: 1150px; margin: 0 auto; }
+
+  .page-header { display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 2.5px solid #002D62; padding-bottom: 10px; margin-bottom: 14px; }
+  .page-header h1 { font-size: 20px; font-weight: 700; color: #002D62; letter-spacing: -.3px; }
+  .page-header .sub { font-size: 12px; color: #666; margin-top: 2px; }
+  .header-right { text-align: right; font-size: 11px; color: #777; line-height: 1.6; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 12px; padding: 9px 14px; background: #f7f8fa; border-radius: 6px; border: 0.5px solid #dde1e7; }
+  .legend-group { display: flex; flex-direction: column; gap: 4px; }
+  .legend-title { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #999; }
+  .legend-items { display: flex; flex-wrap: wrap; gap: 5px; }
+  .legend-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .vsep { width: 1px; background: #dde1e7; align-self: stretch; }
+
+  .instructions {
+    font-size: 13px;
+    color: #555;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    max-width: 520px;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 8px 14px;
+    border: 1.5px solid #cdd3db;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    color: #222;
+    background: #fff;
+    transition: border-color .15s;
+  }
+  .search-bar input:focus { border-color: #002D62; }
+  #search-clear {
+    background: none;
+    border: none;
+    font-size: 15px;
+    color: #aaa;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+  }
+  #search-clear:hover { color: #333; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; align-items: center; }
+  .filter-label-sm { font-size: 10px; font-weight: 700; color: #aaa; text-transform: uppercase; letter-spacing: .05em; margin-right: 2px; }
+  .sep { width: 1px; height: 20px; background: #dde1e7; margin: 0 2px; }
+  .fbtn { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; border: 1px solid #ccc; background: #fff; cursor: pointer; color: #555; transition: all .15s; }
+  .fbtn:hover { background: #f0f2f5; }
+  .fbtn.active { border-width: 1.5px; font-weight: 700; }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    max-width: 500px;
+  }
+  .search-bar input {
+    flex: 1;
+    padding: 8px 16px;
+    border: 1.5px solid #cdd3db;
+    border-radius: 20px;
+    font-size: 14px;
+    outline: none;
+    color: #222;
+    background: #fff;
+    transition: border-color .15s;
+    font-family: inherit;
+  }
+  .search-bar input:focus { border-color: #002D62; box-shadow: 0 0 0 3px rgba(0,45,98,.08); }
+  #search-clear {
+    background: none;
+    border: none;
+    font-size: 14px;
+    color: #bbb;
+    cursor: pointer;
+    padding: 4px 7px;
+    line-height: 1;
+    border-radius: 50%;
+  }
+  #search-clear:hover { color: #444; background: #f0f2f5; }
+  .count-row { font-size: 11px; color: #999; margin-bottom: 8px; }
+
+  .view-tabs { display: flex; gap: 0; margin-bottom: 12px; border-bottom: 1.5px solid #dde1e7; }
+  .view-tab { font-family: inherit; font-size: 13px; font-weight: 600; color: #666; background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -1.5px; padding: 8px 16px; cursor: pointer; }
+  .view-tab:hover { color: #002D62; background: #f4f6f9; }
+  .view-tab.active { color: #002D62; border-bottom-color: #002D62; }
+  .view-tab:focus-visible { outline: 2px solid #002D62; outline-offset: 2px; }
+  .view-panel[hidden] { display: none; }
+  .day-block { margin-bottom: 18px; }
+  .day-block.hidden, .period-block.hidden { display: none; }
+  .day-head { font-size: 16px; font-weight: 700; color: #002D62; padding-bottom: 4px; border-bottom: 2px solid #002D62; margin-bottom: 8px; }
+  .period-block { margin-bottom: 12px; }
+  .period-head { display: flex; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 700; color: #333; background: #f4f6f9; border-radius: 4px; padding: 5px 8px; margin-bottom: 7px; }
+  .period-head .ptime { font-weight: 400; color: #666; }
+  .period-head .pcount { margin-left: auto; font-weight: 400; color: #999; font-size: 11px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 7px; }
+  .card { border: 0.75px solid #e0e4ea; border-radius: 7px; padding: 9px 10px 8px; background: #fff; break-inside: avoid; display: flex; flex-direction: column; cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+  .card:hover { box-shadow: 0 2px 10px rgba(0,45,98,.12); border-color: #b0c4de; }
+  .card.hidden { display: none; }
+  .card-top { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 6px; }
+  .subj-icon { width: 24px; height: 24px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+  .card-info { flex: 1; min-width: 0; }
+  .card-title { font-size: 11.5px; font-weight: 600; line-height: 1.35; color: #111; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-sgl { font-size: 10.5px; color: #888; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-schedule { display: flex; align-items: center; gap: 5px; margin: 5px 0; padding: 3px 6px; background: #f4f6f9; border-radius: 4px; font-size: 10.5px; color: #333; font-weight: 500; }
+  .sched-day { font-weight: 700; color: #002D62; }
+  .sched-dot { color: #bbb; }
+  .sched-time { color: #666; font-weight: 400; }
+  .card-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 7px; }
+  .badge { font-size: 10px; font-weight: 500; padding: 1.5px 6px; border-radius: 20px; }
+  .card-btn { margin-top: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 600; color: #002D62; padding: 3px 8px; border-radius: 4px; border: 1px solid #ccd6e8; background: #f0f4fb; width: fit-content; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: #fff; border-radius: 10px; max-width: 680px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; box-shadow: 0 8px 40px rgba(0,0,0,.25); }
+  .modal-header { padding: 18px 20px 12px; border-bottom: 1px solid #e8ecf2; flex-shrink: 0; }
+  .modal-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .modal-title { font-size: 16px; font-weight: 700; color: #002D62; line-height: 1.35; }
+  .modal-close { background: none; border: none; font-size: 22px; cursor: pointer; color: #888; line-height: 1; padding: 0 2px; flex-shrink: 0; }
+  .modal-close:hover { color: #333; }
+  .modal-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .modal-body { padding: 16px 20px 20px; overflow-y: auto; flex: 1; }
+  .modal-sgl { font-size: 13px; font-weight: 600; color: #333; margin-bottom: 12px; }
+  .modal-section { margin-bottom: 14px; }
+  .modal-section-title { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #999; margin-bottom: 4px; }
+  .modal-section p { font-size: 13px; line-height: 1.6; color: #333; }
+  .modal-section p + p { margin-top: 8px; }
+  .modal-note { background: #FFF1E6; border-left: 4px solid #C2410C; border-radius: 4px; padding: 8px 12px; margin-bottom: 14px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #B42318; }
+  .modal-note + .modal-note { margin-top: -8px; }
+  .modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+
+  @media print {
+    body { padding: 14px 18px; }
+    .filter-bar, .count-row, .modal-overlay, .view-tabs { display: none !important; }
+    .card { page-break-inside: avoid; border-color: #ccc; cursor: default; }
+    .grid { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  }
+  @media (max-width: 600px) {
+    .modal-row { grid-template-columns: 1fr; }
+    .modal { max-height: 95vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <h1>BOLLI Spring 2027 — Course Catalog</h1>
+    <div class="sub">Brandeis Osher Lifelong Learning Institute</div>
+    <div class="instructions">Click the filter buttons below to browse courses by subject, length, modality, day, period, or group leadership style. Click any course card to see the full description, materials, instructor bio, and more. To remove a filter, unclick the button. To remove all filters, click &ldquo;Clear all.&rdquo;</div>
+  </div>
+  <div class="header-right"><span id="total-count"></span> courses &nbsp;|&nbsp; <span id="subject-count"></span> subjects</div>
+</div>
+
+<div class="view-tabs" role="tablist" aria-label="Catalog views">
+  <button class="view-tab active" role="tab" id="tab-all" aria-selected="true" aria-controls="grid" onclick="setView('all')">All courses</button>
+  <button class="view-tab" role="tab" id="tab-day" aria-selected="false" aria-controls="byday" onclick="setView('day')">By day and period</button>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label-sm">Filter:</span>
+  <div id="subj-btns" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+  <div class="sep"></div>
+  <button class="fbtn" data-type="length" data-val="5a" style="border-color:#0F6E56;color:#0F6E56" onclick="toggle(this)">5a</button>
+  <button class="fbtn" data-type="length" data-val="5b" style="border-color:#854F0B;color:#854F0B" onclick="toggle(this)">5b</button>
+  <button class="fbtn" data-type="length" data-val="10" style="border-color:#534AB7;color:#534AB7" onclick="toggle(this)">10 wk</button>
+  <div class="sep"></div>
+  <button class="fbtn" data-type="modality" data-val="online" style="border-color:#185FA5;color:#185FA5" onclick="toggle(this)">Online</button>
+  <button class="fbtn" data-type="modality" data-val="in-person" style="border-color:#3B6D11;color:#3B6D11" onclick="toggle(this)">In-person</button>
+  <div class="sep"></div>
+  <button class="fbtn" data-type="day" data-val="Monday" style="border-color:#555;color:#555" onclick="toggle(this)">Mon</button>
+  <button class="fbtn" data-type="day" data-val="Tuesday" style="border-color:#555;color:#555" onclick="toggle(this)">Tue</button>
+  <button class="fbtn" data-type="day" data-val="Wednesday" style="border-color:#555;color:#555" onclick="toggle(this)">Wed</button>
+  <button class="fbtn" data-type="day" data-val="Thursday" style="border-color:#555;color:#555" onclick="toggle(this)">Thu</button>
+  <button class="fbtn" data-type="day" data-val="Friday" style="border-color:#555;color:#555" onclick="toggle(this)">Fri</button>
+  <div class="sep"></div>
+  <button class="fbtn" data-type="period" data-val="Period 1" style="border-color:#555;color:#555" onclick="toggle(this)">P1</button>
+  <button class="fbtn" data-type="period" data-val="Period 2" style="border-color:#555;color:#555" onclick="toggle(this)">P2</button>
+  <button class="fbtn" data-type="period" data-val="Period 3" style="border-color:#555;color:#555" onclick="toggle(this)">P3</button>
+  <button class="fbtn" data-type="period" data-val="Evening" style="border-color:#555;color:#555" onclick="toggle(this)">Evening</button>
+  <div class="sep"></div>
+  <button class="fbtn" data-type="style" data-val="More lecture" style="border-color:#7A3E9D;color:#7A3E9D" onclick="toggle(this)">More lecture</button>
+  <button class="fbtn" data-type="style" data-val="More discussion" style="border-color:#7A3E9D;color:#7A3E9D" onclick="toggle(this)">More discussion</button>
+  <button class="fbtn" data-type="style" data-val="Balanced Lecture/Discussion" style="border-color:#7A3E9D;color:#7A3E9D" onclick="toggle(this)">Balanced Lecture/Discussion</button>
+  <button class="fbtn" data-type="style" data-val="Hands-On" style="border-color:#7A3E9D;color:#7A3E9D" onclick="toggle(this)">Hands-On</button>
+  <div class="sep"></div>
+  <button class="fbtn" style="border-color:#bbb;color:#999;font-size:10px" onclick="clearAll()">Clear all</button>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="search-input" placeholder="Search courses, topics, study group leaders…" oninput="applyFilters()" autocomplete="off">
+  <button id="search-clear" onclick="document.getElementById('search-input').value='';applyFilters();" title="Clear search">✕</button>
+</div>
+
+<div class="count-row" id="count-row"></div>
+<div class="grid view-panel" id="grid" role="tabpanel" aria-labelledby="tab-all"></div>
+<div class="view-panel" id="byday" role="tabpanel" aria-labelledby="tab-day" hidden></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <div class="modal-title" id="modal-title"></div>
+        <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      </div>
+      <div class="modal-meta" id="modal-meta"></div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const subjectConfig = {
+  LIT:  {label:"LIT",  bg:"#E6F1FB", text:"#0C447C", dot:"#185FA5", emoji:"📖"},
+  HG:   {label:"HG",   bg:"#EAF3DE", text:"#27500A", dot:"#3B6D11", emoji:"🌐"},
+  ART:  {label:"ART",  bg:"#FAECE7", text:"#712B13", dot:"#993C1D", emoji:"🎨"},
+  MUS:  {label:"MUS",  bg:"#EEEDFE", text:"#3C3489", dot:"#534AB7", emoji:"🎵"},
+  SOC:  {label:"SOC",  bg:"#FAEEDA", text:"#633806", dot:"#854F0B", emoji:"👥"},
+  SCI:  {label:"SCI",  bg:"#E1F5EE", text:"#085041", dot:"#0F6E56", emoji:"🔬"},
+  FILM: {label:"FILM", bg:"#FBEAF0", text:"#72243E", dot:"#993556", emoji:"🎬"},
+  WRI:  {label:"WRI",  bg:"#F1EFE8", text:"#444441", dot:"#5F5E5A", emoji:"✏️"},
+  CE:   {label:"CE",   bg:"#FCEBEB", text:"#791F1F", dot:"#A32D2D", emoji:"📰"},
+  AI:   {label:"AI",   bg:"#dde8f7", text:"#042C53", dot:"#185FA5", emoji:"🤖"},
+  PHIL: {label:"PHIL", bg:"#EFEAF7", text:"#3F2A66", dot:"#5B3F8F", emoji:"💭"},
+  DRA:  {label:"DRA",  bg:"#FBE9E3", text:"#6E1F12", dot:"#A33A22", emoji:"🎭"},
+};
+const lengthConfig = {"5a":{bg:"#E1F5EE",text:"#085041"},"5b":{bg:"#FAEEDA",text:"#633806"},"10":{bg:"#EEEDFE",text:"#3C3489"}};
+const lengthLabel = {"5a":"5a","5b":"5b","10":"10 wk"};
+const modalityConfig = {"online":{bg:"#E6F1FB",text:"#0C447C"},"in-person":{bg:"#EAF3DE",text:"#27500A"}};
+const dayAbbr = {Monday:"Mon",Tuesday:"Tue",Wednesday:"Wed",Thursday:"Thu",Friday:"Fri"};
+const periodAbbr = {"Period 1":"P1","Period 2":"P2","Period 3":"P3","Evening":"Evening"};
+
+const courses = [
+  {
+    "title": "The Art of Henry James’s Fiction: The Bostonians and What Maisie Knew",
+    "code": "LIT14-10-Mon1-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Monday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Iana Seerung",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "Students can expect to read between 90-100 pages for each class.",
+    "dates": "Mar 1 - May 17 (No class Apr 5, Apr 26)",
+    "desc": "Widely regarded as a master of English literature, Henry James revolutionized the realist novel through his unmatched portrayal of human interiority. His works delve deep into the private psyche to explore our most intense experiences—from desire and hypocrisy to heartbreak and disillusionment. James continually refined his narrative craft, evolving so thoroughly across his career that his late novels, such as <em>The Wings<\/em> <em>of the Dove<\/em>, read almost as if written by a different author. In this course, we will attend to Henry James’s “art of fiction” through a close reading of <em>The Bostonians<\/em> (1886) and <em>What Maisie Knew<\/em> (1897). With each novel, we will attempt to work through what is so characteristic and enduring about James’s style, tracing the progression of his fiction and drawing our own conclusions about how to make sense of James’s impressive body of work.\n\nThe novels chosen, <em>The Bostonians<\/em> (1886) and <em>What Maisie Knew<\/em> (1897), might be considered “outliers” compared to James’s more popular works, as James experiments with different subjects and forms of narration, but they contain all the richness of James’s style while presenting us with unique questions and problems to work through. This course will appeal both to students who have wanted to read Henry James but have been intimidated by his fiction and to those who are already familiar with his books.",
+    "notes": [],
+    "materials": "Henry James, <em>The Bostonians<\/em>. Penguin Classics edition, 2001. ISBN: 0140437665<br>Henry James, <em>What Maisie Knew.<\/em> Penguin Classics edition, 2010. ISBN: 0141441372",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Iana Seerung (they/them) is a writer and doctoral candidate in English at Brandeis University. Their research focuses on nineteenth-century British fiction, the rise of liberal economics, the genre of the novel, and Marxist literary criticism. They have previously taught several courses with BOLLI on nineteenth-century fiction and enjoy the enthusiasm and vigor BOLLI students bring to class discussion."
+  },
+  {
+    "title": "Caliphs, Courtesans, Craftsmen: Social Lives of the Medieval Middle East",
+    "code": "HG12-5a-Mon1-S27",
+    "subject": "HG",
+    "length": "5a",
+    "day": "Monday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Maggie Freeman",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "1 hour",
+    "dates": "Mar 1 - Mar 29",
+    "desc": "The medieval period in the Middle East is often referred to as the “Islamic Golden Age” – a period of intellectual, cultural, and scientific flourishing and advancement. Cities such as Cairo, Baghdad, and Damascus were the centers of this activity, bustling hubs of culture and commerce that rivalled or exceeded cities anywhere else in the world during this period.\n\nThis course delves into everyday life during the Islamic Golden Age through the eyes of the inhabitants of these metropolises. Each week will focus on a different social class or group, from the ruling elite to merchants to street performers to the enslaved, examining where they came from, how they lived, how they spent their time, how they were perceived by others around them, and their contributions to their urban milieu. Each week we will read and discuss a primary source text that illuminates the social and cultural richness and diversity of the medieval Islamic world.",
+    "notes": [],
+    "materials": "Selected primary source readings will be provided to students by the SGL",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Dr. Maggie Freeman is a historian of Islamic art and architecture. She received a PhD in Architectural History from MIT and is currently a lecturer in the School of Architecture at Roger Williams University in Bristol, RI. She teaches, researches, publishes and presents on topics from medieval Islamic architecture to the global history of nomadism."
+  },
+  {
+    "title": "\"A Wall of Separation\": Church, State, and the American Experiment",
+    "code": "HG8-REL-5a-Mon1-S27",
+    "subject": "HG",
+    "length": "5a",
+    "day": "Monday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Martin Newhouse",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "2-3 hours/week",
+    "dates": "Mar 1 - Mar 29",
+    "desc": "The separation of church and state is among the most fundamental principles of the American constitutional order and its defense is of interest to us all. Because the words “separation of church and state” do not appear in the Constitution, the practical meaning of that concept has always depended on the Supreme Court’s interpretation of the religion clauses of the First Amendment. Important Supreme Court decisions over the years have reinforced the “wall of separation”. But with the ascendancy of the conservative majority on the Supreme Court and in light of some recent First Amendment decisions in this area, many are raising an alarm that what one author has called “America’s Best Idea” is under threat today as never before.\n\nIn this course we will first examine recent Supreme Court decisions to understand whether the threat is real. We will then look at the historical and philosophical background of the First Amendment’s religion clauses, which Jefferson, among many others, claimed erected a wall of separation between religion and politics in this country. Finally, we will consider how important this idea is to us and what we can do to preserve it. I hope to demonstrate that, unlike other Constitutional principles, for example, the right against self-incrimination, the separation of church and state is a dynamic idea that has evolved over time and needs constant defending.",
+    "notes": [],
+    "materials": "There will be one required book for the course, <em>The Religion Clauses: The Case for Separating Church and State<\/em>, by Howard Gillman and Erwin Chemerinsky (Oxford, 2020). This is presently available from Amazon. The SGL will distribute additional reading material as PDF files.",
+    "styleCat": "More discussion",
+    "bio": "Born and raised in New York City, Martin Newhouse practiced law in Boston for nearly 40 years, as a partner at Ropes &amp; Gray LLP and as President of the New England Legal Foundation. Before law school, Martin received a PhD in modern German intellectual history from Columbia, and, before retiring in 2021, taught legal ethics and business transactions at Suffolk Law School. He is an essayist and speaker on many topics. Martin’s wife, Nancy Scott, was a professor of art history at Brandeis for over 40 years, until her retirement in 2022."
+  },
+  {
+    "title": "Swinging America: Big Bands and the Sound of the 1930s and 40s",
+    "code": "MUS3-5a-Mon1-S27",
+    "subject": "MUS",
+    "length": "5a",
+    "day": "Monday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "James Heazlewood-Dale",
+    "modality": "in-person",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "30 minutes of listening and 30 minutes of reading",
+    "dates": "Mar 1 - Mar 29",
+    "desc": "Amidst the woes of the Great Depression of the 1930s, a type of popular music emerged that was energetic, large in scale, and above all meant for dancing. Swing big bands were the popular music of the 1930s, evolving in the dance halls of Harlem and eventually disseminating across the United States. With names such as Duke Ellington, Count Basie, Benny Goodman, and Glenn Miller, the big band era offered Americans a chance to forget the hardships of the Great Depression and dance along to the swinging sounds of these large ensembles. Yet the history of big bands within the broader history of jazz presents some interesting differences in the way we often think about jazz. Big band music is frequently more predetermined and written out, with fewer moments for improvisation. Big bands were also a form of popular music and, at the time, were not considered art music in the way jazz often is today. This five-week course offers participants the chance to study in depth four different big band leaders, each of whom made a unique contribution to the development of swing big band music and is distinct in their sound, composition, and approach to arranging for the large ensemble. No prior musical training is required, as any necessary music theory will be explained.",
+    "notes": [],
+    "materials": "All course materials (assigned readings and listening playlists) are provided by the SGL.",
+    "styleCat": "More lecture",
+    "bio": "Scholar, educator, and Grammy-nominated bassist, Australian James Heazlewood-Dale relocated to Boston to study jazz at Berklee and then the New England Conservatory, both on full scholarships. He has since performed with artists, including Jacob Collier, Maria Schneider, and Terence Blanchard. He received his Ph.D. in musicology from Brandeis University, winning the prestigious Brandeis University Provost Research Award for his doctoral work on the intersection of jazz and video game music. James’s research can be read in <em>Jazz and Culture<\/em> and <em>Environmental Humanities and the Video Game.<\/em> He currently teaches at Brandeis University, where he lectures on game studies and ludomusicology."
+  },
+  {
+    "title": "Conflict Without the Casualties: Five Weeks of Practicing the Art of Disagreeing Well",
+    "code": "SOC1-5b-Mon1-S27",
+    "subject": "SOC",
+    "length": "5b",
+    "day": "Monday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Laura Barkan",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Approximately 1 hour",
+    "dates": "Apr 12 - May 17 (No class Apr 26)",
+    "desc": "We’ve all had decades of practice disagreeing. Few of us have had practice doing it well. In this five-week course, you’ll begin by discovering your own conflict style, then explore a harder question: which of the ongoing conflicts in your life are worth facing, and which can be let go? From there, you’ll learn to prepare for a difficult conversation, listen for the needs beneath the positions, open the conversation, hold your ground with clarity, and truly hear the other side. Whether the tension is with family, friends, or neighbors, you’ll learn to navigate it without leaving wreckage behind. Every session is built around hands-on role play, so you’ll leave with skills you’ve actually tried out. Homework will include readings, reflections and home practice that will help build your skills.",
+    "notes": [],
+    "materials": "Excerpts will be provided on a class website or by email from the following books:<br><em>The Art of Fighting: The Transformative Power of Conflict<\/em> (Priya Parker, 2026)<br><em>Crucial Conversations: Tools for Talking When the Stakes are High<\/em> (Grenny et al, 2023)<br><em>Difficult Conversations: How to Discuss What Matters Most<\/em> (Stone, Patton, Heen, 1999)<br><em>Getting to Yes<\/em> (Fisher, Ury, Patton), 2011<br>Any supplemental materials (such as videos) will be provided on a class website or by email links",
+    "styleCat": "More discussion",
+    "bio": "Laura has spent decades helping business leaders navigate change, build trust, and learn from one another. Her career began at Towers Perrin and Smythe Dorward Lambert, where she designed change programs and facilitated sensitive leadership conversations for clients, including Goldman Sachs and McKinsey &amp; Company. At Tapestry Networks, she led board-room-style discussions with audit chairs of Fortune 50 companies, designing the educational content that brought them together. As principal of Leadership by Design, she helped launch the Rock 100 at HBS’ Rock Center for Entrepreneurship and delivered career development programs for women executives using experiential learning, coaching, and peer-to-peer techniques."
+  },
+  {
+    "title": "Understanding the India - Pakistan Conflict: Partition, Kashmir and the Search for Stability",
+    "code": "HG2-5b-Mon1-S27",
+    "subject": "HG",
+    "length": "5b",
+    "day": "Monday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Tusharika Deka",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "Approximately 2 hours of reading per week (plus some optional reading)",
+    "dates": "Apr 12 - May 17 (No class Apr 26)",
+    "desc": "India and Pakistan once formed a single political entity before the Partition of 1947. Today, they are nuclear-armed neighbours engaged in one of the world’s most enduring rivalries. Why has this conflict persisted, and how does it continue to shape the politics and security of the region? This five-session seminar explores the origins and evolution of the India–Pakistan conflict, from Partition to the insurgency and militancy of the 1990s in Kashmir and contemporary conflict in the region. It examines key themes including territorial disputes, identity, nuclear deterrence, terrorism, and domestic political dynamics. The course also considers the role of media, youth, and declining Track II diplomacy (an unofficial, informal, and private interaction between citizens from conflicting sides). Along the way, we will analyse historical writings and contemporary research, draw on ethnographic studies, and listen to expert podcasts to better understand how history, religion, identity, and geopolitics intersect in shaping this enduring rivalry.",
+    "notes": [],
+    "materials": "I have the PDF copies of all the books and the articles required for the course. I will also use some podcast interviews which are free to access.<br>All material will be posted on a Google Site.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Dr Tusharika Deka has a Ph.D in International Relations from the University of Nottingham. Her thesis examined the impact of ongoing conflict and recent constitutional changes on the identities of Kashmiri youth, with a focus on state-led surveillance and censorship practices. The study is distinct because it conceptualises identity formation in conflict zones, particularly focusing on how technology-led processes such as surveillance and censorship shape the contemporary self-perception of Kashmiri youth. Currently, she is the Editor-at-large at E-International Relations and also Adjunct Assistant Professor at the School of International and Public Affairs (SIPA), Columbia University, teaching Policy Advocacy and Communications."
+  },
+  {
+    "title": "The Shirt Off Your Back...the History and Significance of Textiles",
+    "code": "ART3-10-Mon2-S27",
+    "subject": "ART",
+    "length": "10",
+    "day": "Monday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Sandy Bornstein",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "2-3 hours/week. Read one chapter of the book (average 45 pages), The SGL will also provide articles and/or videos. There will be a short voluntary project each week, such as listing the textiles around your home.",
+    "dates": "Mar 1 - May 17 (No class Apr 5, Apr 26)",
+    "desc": "Why did royalty wear purple? Did you know that silk was once used as money and that the secrets of how it was made were sneaked out of China via industrial espionage? ...that the Industrial Revolution came about because we needed better ways to manufacture cotton? ...that the modern fashion industry is one of the world's worst polluters?\n\nWe are surrounded by so many textiles that we don’t even notice them. They include anything made out of fibers woven together... clothing and carpets, but also sails, backpacks, ropes, yurts and even paper and baskets. The making of textiles was the original industry in all human cultures from prehistoric times onward, and women were responsible for both materials and production.\n\nIf you are interested in textiles, or in the history of technology, you will find this course fascinating. Along the way we will encounter ingenuity, greed and skullduggery, of course. We will look at the technologies we developed to work with fibers, string and rope at first, then thread and sewing, then spinning and weaving.\n\nWe will look at what various textiles meant in each culture, and how they were traded. That trade facilitated communication over great distances, the development of modern business practices, the spread of literacy and numeracy, the exchange of languages, the spread of religion and changes in cultural customs and beliefs.\n\nYou will never again look at your closet in the same way!",
+    "notes": [],
+    "materials": "<em>The Fabric of Civilization<\/em> by Virginia Postrel, Basic Books, NYC, 2020",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Sandy Bornstein has always been interested in how things work, and in who invented them, perhaps because her father was a mechanical engineer. The publication of <em>The Fabric of Civilization<\/em> piqued her curiosity about textiles and generated the idea for a course about them. In her professional life Sandy was Cantorial Soloist and choir director at Temple Isaiah in Lexington for 25 years. She was also a professional soprano appearing in oratorio and recital performances throughout New England and has taught voice for 30 years at Harvard University, the Cambridge School of Adult Education, and in her home studio."
+  },
+  {
+    "title": "We Must Know Ourselves: Montaigne and Pascal on the Human Condition",
+    "code": "PHIL1-LIT-10-Mon2-S27",
+    "subject": "PHIL",
+    "length": "10",
+    "day": "Monday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Sam Gee",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Average reading will be between 20 and 40 pages a week. Emphasis is on close reading rather than a large quantity of reading. Prep time should be no more than 2-3 hours per week, including both reading and reflection.",
+    "dates": "Mar 1 - May 17 (No class Apr 5, Apr 26)",
+    "desc": "Michel de Montaigne and Blaise Pascal were two of the most brilliant and original French philosophers and literary stylists. They have simultaneously entertained and perplexed readers for centuries. Both were interested in the big questions of existence, and especially the question of the human condition: What is it like to be a human being? What can we know about ourselves? What should we do with our time on earth? But the answers they provided differed dramatically.\n\nIn this course, we will read a selection of the major works of both Montaigne and Pascal to understand their ideas about human existence. We will focus on key themes found in both writers, such as vanity, distraction, solitude, skepticism, and religion. In spending time with these two great thinkers, students will also learn about the history of French thought and culture before the Revolution and about the uses of philosophy in a distracted age.",
+    "notes": [],
+    "materials": "• Montaigne, <em>The Complete Essays,<\/em> trans. M.A. Screech. Penguin Classics, 1993. ISBN: 9780140446043<br>• Pascal, <em>Pensées and Other Writings<\/em>, trans. Honor Levi. Oxford World's Classics, 2008. ISBN: 9780199540365",
+    "styleCat": "More discussion",
+    "bio": "Sam Gee is a doctoral candidate in the University of Chicago's Committee on Social Thought and a contributing writer for publications such as <em>Salmagundi<\/em>, <em>The Hedgehog Review<\/em>, and <em>The Point.<\/em> He has previously led BOLLI study groups on philosophical topics in the works of Nathaniel Hawthorne, Henry James, and Alfred, Lord Tennyson. This course reflects his long-standing interest in French intellectual history."
+  },
+  {
+    "title": "WHODUNIT?: A Historical Mystery Tour",
+    "code": "LIT3-10-Mon2-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Monday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Marilyn Brooks",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "Each mystery is approximately 300 pages, and reading time will vary depending on each participant’s reading speed.",
+    "dates": "Mar 1 - May 17 (No class Apr 5, Apr 26)",
+    "desc": "In this course, we will consider how ideologies, cultural expectations, social behaviors, and technology impacted the people in the countries we’ll be reading about.\n\nOne thing to consider is that the term “historical mysteries” means that the actions took place before the authors were born. In other words, if the author was born in the 1940s, any book in which the events take place before then is considered to be historical.\n\nI expect that class members have visited many of these countries and will share their impressions of these places in today’s world. My hope is that this course will enlarge our view of the history of the world and how the past influences us today.\n\nWe will read the mysteries in chronological order, which will help us evaluate the differences and similarities between cultures and time periods. Through interviews on YouTube with many of the authors, we’ll learn how they became interested in writing historical mysteries and why we should care about events that took place in the past, sometimes centuries from the present. While sharing our viewpoints, we hope to introduce others to new writers and ideas. Acting as investigators, we will examine the clues as to what makes a mystery worth reading and how we can learn from it.",
+    "notes": [],
+    "materials": "Class members will read eight mysteries during the ten-week course, beginning with the second meeting and continuing through the ninth. Any edition is fine—hardcover, paperback, Kindle, or audio. Physical copies are available at libraries and new and used book sites such as Amazon and Thriftbooks. Most of the print copies are 300-375 pages in length.<br><em>One Corpse Too Many<\/em> by Ellis Peters<br><em>A Simple Murder<\/em> by Eleanor Kuhns<br><em>Jade Dragon Mountain<\/em> by Elsa Hart<br><em>Murder in Constantinople<\/em> by A. E. Goldin<br><em>Heart of the Nile<\/em> by Will Thomas<br><em>A Necessary Evil<\/em> by Abir Mukherjee<br><em>A Deadly Entanglement<\/em> by Cathy Pegau<br><em>The Shadow District<\/em> by Arnaldur Indriason",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Marilyn Brooks has been teaching WHODUNIT? classes since 2017. She has been a devoted reader of mysteries since her elementary school days, beginning with the Nancy Drew series. She reads three or four mysteries a week in order to find the best books for her BOLLI classes and her weekly mystery review blog, marilynsmysteryreads.com. Some of her blog posts have appeared in the <em>BOLLI Banner<\/em>. She was a frequent contributor to the <em>Mainely Murder<\/em> monthly newsletter and is a member of the Mystery Writers of America. She has taught 21 previous Whodunit? courses."
+  },
+  {
+    "title": "Coming to Light: Erasure and Recognition of Black Women Artists in the Boston Area",
+    "code": "ART9-5a-Mon2-S27",
+    "subject": "ART",
+    "length": "5a",
+    "day": "Monday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Margaret Mukherjee",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "1-2 hours each week of preparation time in studying and reviewing sources of information.",
+    "dates": "Mar 1 - Mar 29",
+    "desc": "We think of art history as a settled record, but it isn’t. Some of the most celebrated artists of the past two centuries went decades before being recognized, resurfacing only through a scholar’s hunch, a family’s papers or a curator’s persistence. This course follows the careers of several Black women artists, from a nineteenth-century sculptor whose masterwork was found decades later marking a racehorse’s grave, to a painter having her first American museum show this past year. And we will ask: who decides what gets remembered, and why?\n\nThe timing is not incidental. Museums across Boston and the country are only now mounting the first major retrospectives, biographies, and acquisitions for several of these artists, meaning some of what we discuss is still unfolding, not settled history. We will look at the Boston art world that shaped several of these careers, the long-dismissed line between “craft” and “fine art” that kept textile and quilting out of museums for generations and the different routes - patronage, scholarly detective work, institutional archives - by which recognition does or does not arrive.\n\nNo art history background is required, only curiosity. Each session pairs images and short readings with discussion, and we will pursue having a guest speaker. For anyone who has wondered why certain names fill the textbooks while others don’t, this is a chance to watch that process happen, not just read about it after the fact.",
+    "notes": [],
+    "materials": "Study materials for each session will be provided on the course website.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Margaret Mukherjee holds a PhD in Urban Planning, a Master of Arts in Textiles, Clothing and Related Arts and a BS in Human Ecology. Her career has spanned university teaching and academic administration. At BOLLI, she has taught several courses in fashion and, over the past four years, has led a series of art history courses including Black Art and the Great Depression, Indigenous Art, Graffiti and Street Art, N.C. Wyeth, and The Peaceable Kingdom. She is noted for bringing genuine enthusiasm to each new subject, delighting in exploring unfamiliar territory and introducing fellow learners to artists deserving wider recognition."
+  },
+  {
+    "title": "Beyond the Concert Hall: The Role of Live Music in Performance",
+    "code": "MUS8-10-Mon3-S27",
+    "subject": "MUS",
+    "length": "10",
+    "day": "Monday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Ilana Zaks-Nederlander",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "1-2 hours weekly",
+    "dates": "Mar 1 - May 17 (No class Apr 5, Apr 26)",
+    "desc": "What happens behind the music we hear and the performances we see? From vaudeville and silent films to ballet, opera, Broadway, and the modern symphony orchestra, live musicians have played an essential role in shaping the way audiences experience performance. This course explores how music interacts with movement, drama, film, and storytelling, and how the role of the musician has evolved as technology and performance traditions have changed.\n\nThe course will also take students behind the scenes of the professional orchestra. What actually happens before the conductor raises the baton? How do musicians prepare for a performance? What is the role of the concertmaster, principal players, section musicians, conductor, and other members of the orchestra? How do musicians communicate without words, develop an interpretation together, and respond when something unexpected happens on stage?\n\nThrough recordings, video, live demonstrations, discussion, and stories drawn from professional performance experience, students will explore the collaborative and often unseen work that brings live performance to life. We will consider what makes live music different from a recording and why the presence of live musicians continues to matter. No musical background is required; the course is designed to give both experienced concertgoers and newcomers a deeper appreciation of what they hear, see, and experience at a live performance.",
+    "notes": [],
+    "materials": "Course materials will include audio and video recordings and other materials that will be provided on a class website or by email links. The SGL will also provide live demonstrations and examples. There will be no expenses for materials.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Ilana Zaks-Nederlander is a professional violinist and educator who has performed with orchestras including the Seattle Symphony and Orlando Philharmonic. She earned degrees from New England Conservatory and Yale University and studied with renowned violinists Itzhak Perlman, Donald Weilerstein, and Ani Kavafian. Her performing experience spans symphonic, chamber, solo, and interdisciplinary programs, and she has performed throughout the United States. As an educator, she teaches violin, chamber music, and orchestral musicianship, and has presented masterclasses and lectures at colleges and universities. Her teaching and performance work explore the connections between music, storytelling, collaboration, and live performance."
+  },
+  {
+    "title": "Navigating Aristocrats, Arrivistes, and Artists in Proust's The Guermantes Way",
+    "code": "LIT8-10-Mon3-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Monday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Hollie Harder",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Participants in the course will read 65-70 pages per week in preparation for the weekly discussions.",
+    "dates": "Mar 1 - May 17 (No class Apr 5, Apr 26)",
+    "desc": "Why is Proust called the greatest French writer, comparable to England’s Shakespeare or Spain’s Cervantes? How can Proust’s seven-tome novel, <em>In Search of Lost Time<\/em>, have the reputation of being at once a literary leviathan and a witty, enchanting, and profound book that gives readers a Proustian lens through which to see life in fundamentally new and innovative ways? In <em>The Guermantes Way<\/em>, volume 3 of Proust’s masterpiece, we will accompany the protagonist as he leaves the familiar spaces of Combray and Balbec and enters the vacillating world of Parisian high society. He eventually encounters many of the people who bear the aristocratic names that have fueled his dreams while uncovering some of the realities of the Parisian “upper crust.” Moreover, he penetrates further into the circles of bourgeois <em>arrivistes<\/em> and bohemian artists and even catches glimpses of the lives of the working class. This wide range of experiences leads him to surprising discoveries and poignant realizations about human nature, love, friendship, and political and social loyalties, and this wealth of revelations brings him closer to understanding the essence of lost time. This course is designed to accommodate first-time as well as experienced readers of Proust and familiarity with the first two volumes of <em>In Search of Lost Time<\/em> is not assumed or required. The SGL will provide an overview of <em>Swann’s Way<\/em> and <em>In the Shadow of Young Girls in Flower<\/em> before the first class.",
+    "notes": [],
+    "materials": "<em>The Guermantes Way<\/em> by Marcel Proust<br>Edited and annotated by William C. Carter<br>Yale University Press, 2018.<br>ISBN 9780300186192 available on amazon.com for $26.00: https://www.amazon.com/dp/0300186193/?tag=yaleunivpres-20",
+    "styleCat": "More discussion",
+    "bio": "Hollie Harder is a Professor of French and Francophone Studies (outside the tenure structure) at Brandeis University. This is her second time teaching Proust's novel to BOLLI participants. She has published articles on the Proustian characters of Françoise and Albertine, and she has written about <em>In Search of Lost Time<\/em> as a kind of twentieth-century human comedy."
+  },
+  {
+    "title": "Beyond the Label: Understanding Disability in Society",
+    "code": "SOC3-5a-Mon3-S27",
+    "subject": "SOC",
+    "length": "5a",
+    "day": "Monday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Polina Ermoshkina",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Preparation time will be 2 - 3 hours per week with approximately 20 pages of reading and occasional short videos.",
+    "dates": "Mar 1 - Mar 29",
+    "desc": "What is disability? What does it mean in different societies and cultures? What is it like to live with a disability? What has disability activism achieved? In this course, you will learn how sociologists define disability, and how disability has been viewed in different times and places. We will distinguish between impairment (a biological fact) and disability (a product of social interaction and social environment). This class challenges the widespread and popular idea that disability is just a medical issue that must be treated medically. Instead, it introduces frameworks like the Social Model of Disability, which argues that barriers in society (like inaccessible buildings or biased attitudes) are often what “disable” people—not their bodies or conditions alone.\n\nIn this class, you will read firsthand accounts of people living with disabilities. Through “Unspeakable Conversations” by Harriet McBryde Johnson, we will encounter ethical debates about disability, value, and personhood. Christina Crosby’s memoir, <em>A Body, Undone: Living On After Great Pain<\/em>, offers a powerful account of chronic pain and the limits of language to describe the lived experience. We will learn about disability activism through the stories of Judith Heumann and Stella Young. And we will delve into why the United States passed the American with Disabilities Act, examine the issues on the current agenda of disability activists, and look at the barriers to activism today.",
+    "notes": [],
+    "materials": "All readings and videos will be provided on a class website.",
+    "styleCat": "More discussion",
+    "bio": "Polina Ermoshkina holds a PhD in Sociology from Case Western Reserve and master’s degrees in family and child studies, gerontological studies, and sociology. Areas of specialization include medical sociology, disability studies, and the sociology of aging. She has taught courses in subjects such as health disparities; body, culture, and disability; and medical sociology and currently teaches an introductory course in sociology at her alma mater. She is an editorial assistant for the newly established academic <em>Journal of Elder Policy<\/em>. She lives in Cleveland with her husband, an attorney, and their rescued cat, Munchkin."
+  },
+  {
+    "title": "Crossing Borders: The Immigrant Experience in 5 Films",
+    "code": "FILM2-5a-Mon3-S27",
+    "subject": "FILM",
+    "length": "5a",
+    "day": "Monday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Kate Seideman",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "1 1/2 – 2 hours/week to watch the movie and read or view some supplementary material which will be provided on the course website.",
+    "dates": "Mar 1 - Mar 29",
+    "desc": "What does it mean to leave the place you were born and build a life somewhere else? Across five films, each representing a different home country and film genre, we will explore a range of immigrant experiences. These include being an undocumented worker in London, managing financially in Washington Heights, and navigating between the old world and the new worlds in New York in the 1890s. Throughout all these stories, we will examine the external challenges and internal struggles that shape the lives of immigrants and second-generation communities.\n\nThrough guided class discussion we will ask: What does it mean to belong? How does an immigrant cope with persistent physical and psychological fear? What is lost in assimilating, and what is gained? How do children honor their immigrant parents while embracing the new country? By viewing films that represent different home and host countries we can better understand different cultures. By viewing films from different genres we can also explore how film techniques contribute to the way a story is told.\n\nThis course was previously offered in Fall 2026.",
+    "notes": [],
+    "materials": "The films are: <em>Dirty Pretty Things (2002), Hester Street (1975), The Namesake (2006), In the Heights (2021), Ali’s Wedding (2017).<\/em> All films are readily available on a variety of streaming services, and some may be available through libraries. Additional materials as well as links to the films will be provided on a class website.",
+    "styleCat": "More discussion",
+    "bio": "This will be Kate’s fourth course at BOLLI all of which used films to highlight aspects of history and the human condition. Her most recent courses were: <em>Women Facing Injustice: Five Films<\/em> and <em>Strong Women: Five Australian Films<\/em>. As an immigrant from Australia to England and then to America, Kate understands some of the dislocation that immigrants experience. Prior to joining BOLLI nine years ago Kate was a member of the research division at IBM where she used her research background in cognitive psychology and sociology to understand how technology mediates group behavior."
+  },
+  {
+    "title": "\"Here We Are\": Sondheim's masterful farewell",
+    "code": "DRA1-5b-Mon3-S27",
+    "subject": "DRA",
+    "length": "5b",
+    "day": "Monday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Gail Leondar-Wright",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "none",
+    "dates": "Apr 12 - May 17 (No class Apr 26)",
+    "desc": "<em>Here We Are<\/em>, Stephen Sondheim’s final musical inspired by two surrealist films by Luis Bunuel, was completed by his collaborators after his death in 2021. The show premiered in 2023. We will dig into Sondheim’s final musical looking for clues in the book, lyrics and music that speak to the meaning of this enigmatic show. We’ll discover how the first act anticipates the second by gradually breaking down rules that govern polite society as well as the conventions of theater, and then we'll explore a theme not often associated with Sondheim: religiosity. We’ll consider how book writer David Ives and director Joe Mantello shaped Sondheim’s unfinished work into a performable piece. Finally, we’ll put it all together and speculate as to what Sondheim, Ives, and Mantello might have expected us to take away from Sondheim’s rich and timely material.",
+    "notes": [],
+    "materials": "E-mail links to audio and visual aids for each class will be provided to class participants.",
+    "styleCat": "More lecture",
+    "bio": "Gail Leondar-Wright teaches classes and lectures about the works of Stephen Sondheim. She has supported regional productions of Sondheim musicals with pre-and-post performance lectures, has spoken about Sondheim’s work at Broadway Con and co-facilitated the <em>Pacific Overtures<\/em> 50th Anniversary Roundtable with book writer John Weidman, and actor BD Wong. Gail teaches regularly for OLLI-OSHER programs, and founded and facilitates the Sondheim Study Group, a virtual community of scholars, practitioners and other enthusiasts. Gail holds an MA in Performance Studies from New York University and a BA in Drama from The University of California at Berkeley."
+  },
+  {
+    "title": "Reading Macbeth: Madness, Witchcraft, and Equivocation",
+    "code": "LIT11-5b-Mon3-S27",
+    "subject": "LIT",
+    "length": "5b",
+    "day": "Monday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Avi Mendelson",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Around 2 hours each week.",
+    "dates": "Apr 12 - May 17 (No class Apr 26)",
+    "desc": "Witchy bearded women foretell the fate of Scottish politics. An anxiety-ridden murderer-tyrant slays all who block his ascent to royal glory. His powerful, wicked wife arouses his thirst for blood, constantly questioning the strength of his manhood. The ghost of his friend Banquo gatecrashes his banquet. A tale of supernatural influence, gender subversion, and monarchic violence, <em>Macbeth<\/em> offers its audience a warning about the aggression and brutality undergirding the drives of ambitious people.\n\nAs we read closely, together, Shakespeare’s timeless tragedy, we will home in on a few themes: mental health (Macbeth’s hallucinations, and Lady Macbeth’s compulsions and somnambulism), witches (the otherworldly women who shape or predetermine the play’s action), and rhetoric (the effect of linguistic tropes – rhyming, charming, and equivocating, among others – on mental and emotional composure). We will fortify our thematic discussions with historical context. This gesture includes readings of other, non-dramatic materials from the English Renaissance: rhetorical manuals that Shakespeare could have accessed; debates about witchcraft, such as King James I’s impassioned argument about the existence of witches; and early modern medical books that diagnose madness. Optional literary criticism will be provided too.\n\nOur course will conclude by discussing a film adaptation of <em>Macbeth<\/em>. In doing so, we will consider how a director and group of actors interpret the play nowadays.\n\nBy the end of the class, we will not only have a better understanding of <em>Macbeth<\/em>, but also a more nuanced comprehension of the culture that brought it into being.",
+    "notes": [
+      "Note: This course will not be recorded. In lieu of video recordings, the instructor will email the participants detailed notes about each class’ discussion."
+    ],
+    "materials": "<em>Macbeth<\/em> by William Shakespeare. Sandra Clark and Pamela Mason, editors. (The Arden Shakespeare Third Series). 2015. ISBN-13: 978-1904271413<br>*NOTE: Please get this specific edition of the play.<br>Additional readings will be provided via email.",
+    "styleCat": "More discussion",
+    "bio": "Avi Mendelson is a native of Los Angeles turned Londoner who finished a PhD in English Literature at Brandeis University; his dissertation focused on madness and mental health in Shakespearean drama. Avi is the co-editor of the book <em>Shakespeare and Early Modern Madness<\/em> (Palgrave, 2026), and his scholarship appears in the volumes <em>Performing Disability in Early Modern English Drama<\/em> (Palgrave, 2021) and <em>Inclusive Shakespeares<\/em> (Palgrave, 2023). Avi has also worked in theaters in London; he has acted, directed, or dramaturged, most recently, for performances at the Arcola Theater, the Tower Theater, and the Etcetera Theater."
+  },
+  {
+    "title": "Christianity in American Life",
+    "code": "HG3-REL-10-Tue1-S27",
+    "subject": "HG",
+    "length": "10",
+    "day": "Tuesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Maura Jane Farrelly",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "Three hours/week",
+    "dates": "Mar 2 - May 18 (No class Apr 6, Apr 27)",
+    "desc": "This course will chart the origins and development of a variety of Christian religious movements that have shaped and been shaped by the American experience. It will challenge students to understand the influence religious belief has had – and continues to have – on some of the most important economic, cultural, and political developments in the United States.\n\nWe will begin with the Puritans, who sailed to North America in the 17th century, hoping to build a “city upon a hill” that would serve as a civil and religious model for the people back home in England, and we will end with the rise of the “Religious Right” in America – and its limited, but powerful incarnation as Christian Nationalism.\n\nThis course will help you to answer a number of questions – some of which you may not have realized you even had: What happened to the Puritans – are any of them still around? Are Mormons Christian? Why is it called the “United” Methodist Church? How, when, and why did the South come to be known as America’s “Bible Belt”?\n\nAmerica’s history is infused with a fascinating and sometimes overlooked religious spirit, and this spirit has manifested in some of this nation’s most effective and revolutionary (if not always progressive…) social, cultural, and political movements. When this class is done, you will appreciate that history – regardless of the religious background you may or may not be coming from.",
+    "notes": [],
+    "materials": "• Balmer, Randall, <em>Thy Kingdom Come: An Evangelical’s Lament<\/em><br>• Philip S. Gorski and Samuel L. Perry, <em>The Flag + the Cross: White Christian Nationalism and the Threat to American Democracy<\/em><br>• Prothero, Stephen, <em>Religious Literacy: What Every American Needs to Know—and Doesn’t<\/em><br>• Film: “Sister Aimee” on <em>American Experience<\/em> (available on YouTube): https://www.youtube.com/watch?v=U8M3OMQI7Jg<br>All other reading materials will be provided on the course site.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Maura Jane Farrelly is Professor and Chair of American Studies at Brandeis University. She is the author of three books: <em>Papist Patriots: The Making of an American Catholic Identity<\/em> (2012); <em>Anti-Catholicism in America, 1620-1860<\/em> (2017); and <em>Compliments of Hamilton and Sargent: A Story of Mystery and Tragedy on the Gilded Age Frontier<\/em> (2024). This will be Maura Jane’s third BOLLI course."
+  },
+  {
+    "title": "Love in Bloom: Stories of Entanglement",
+    "code": "LIT9-10-Tue1-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Tuesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Marlene Hobel",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "2 hours/week",
+    "dates": "Mar 2 - May 18 (No class Apr 6, Apr 27)",
+    "desc": "Love is not simple in Amy Bloom’s short stories. It wends its way through families and odd couples, creating entanglements that underpin grief and illness, kindle affairs, and inspire awakenings. Her stories explore complex human experiences, including unconventional forms of love and desire, family dynamics, aging, loss, infidelity, and personal identity—often with both wry humor and nuanced empathy for flawed characters.\n\nHer protagonists are often eccentric yet recognizably human, rendered with an acuity that draws you under their skin through the details of their interior lives. Bloom’s prose is lucid, lyrical, and confident—nothing showy or overdone. The writing is polished and subtle, conveying as much through the unsaid as through explicit statements.\n\nBloom practiced psychotherapy for 20 years before turning to writing. She credits her discipline of listening as essential to her writing craft: “learn not to interrupt people, listen to the end of their sentences, pay attention to the gap between what they say and how they say it. This is good training for anybody who wants to be a writer.”\n\nWe’ll read and analyze 10 of her short stories together, entirely through facilitated discussion, and by sharing our thoughts, we’ll achieve a collective understanding of her work. See the course website for more information.\n\nDon’t come to Bloom expecting romance. But come for a rich experience of intimacy and insight into her characters' inner worlds.",
+    "notes": [],
+    "materials": "Amy Bloom, <em>Rowing to Eden: Collected Stories,<\/em> 2015, Granta Books, ISBN 978-1783782154.<br>Available new and used from Amazon.com, Abe Books, World of Books, and many other used book sellers. Note that used books usually take 7 to 10 days for shipping, so order far in advance.",
+    "styleCat": "More discussion",
+    "bio": "Marlene Hobel began professional life teaching English to first-generation college students in SC. Next, she taught reading in a prison, where she felt like she was incarcerated daily. She escaped into the corporate world and a long career in marketing and business communication. She has a B.A and M.A in English Literature and an Ed.S. in Counseling. She joined BOLLI in Spring 2017. Marlene has also led classes exploring the short stories of Lorrie Moore, Lauren Groff, Jill McCorkle, Thomas McGuane, Maile Meloy and others. She often moderates the <em>New Yorker<\/em> Fiction Salon."
+  },
+  {
+    "title": "The Functions of Social Media in Battles for Political Power",
+    "code": "HG1-SOC-10-Tue1-S27",
+    "subject": "HG",
+    "length": "10",
+    "day": "Tuesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Cynthia Conti",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "I expect members to spend about two hours preparing for class each week. I anticipate assigning 2-4 articles each week (either from academic journals, literary magazines, or national newspapers), which will consist of between 30 and 50 pages.",
+    "dates": "Mar 2 - May 18 (No class Apr 6, Apr 27)",
+    "desc": "This course explores how platforms of social media are used by political actors to reach, persuade, and gather data about Americans. The course looks at new forms of political campaigning amidst rapid changes in media technology, communication conventions, and practices of journalism. This involves considering how platforms including Facebook, Instagram, Twitter/X, and Tiktok provide candidates and political parties new methods of identifying voters, targeting demographics, sharing tailored messages, and speaking to desires for community.\n\nThe course begins with a history of social media and explanation of the various platforms and their features. From there, we return to the 2016 election and examine how the Trump campaign used Facebook to connect with potential supporters. We explore Trump’s ties to data firm Cambridge Analytica, which generated and distributed widespread targeted content in an aim to persuade undecided voters. Then we consider the spread and impact of false narratives on social media during election periods. Relatedly, we dedicate a class to anti-vaccination and COVID conspiracies online and their connections to Make America Healthy Again (MAHA). After that, we turn our focus to the political influencers who promote candidates and issues, including Trump’s “bro influencers” during the 2024 election and Democrats’ progressive influencers in 2026. As an example of a politician who resembles an influencer, we dedicate a class to examining Zohran Mamdani’s Instagram and Tiktok during his run for mayor of New York City in 2025. We conclude with changes in the practices and consumption of journalism by thinking about news influencers today.",
+    "notes": [],
+    "materials": "Students will not need to purchase texts for the course. I will provide pdf files and links to the required articles for the course. As for media content, the course will examine documentaries and the content produced by influencers that is found online and free to watch.",
+    "styleCat": "More discussion",
+    "bio": "Cynthia Conti is an Associate Lecturer at University of Massachusetts Boston. She earned a doctorate in Media, Culture, and Communication from New York University and has taught courses in communications and media studies for over twenty years."
+  },
+  {
+    "title": "The Ghost(s) of Henry James",
+    "code": "LIT6-5a-Tue1-S27",
+    "subject": "LIT",
+    "length": "5a",
+    "day": "Tuesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Billy Flesch",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "45 minutes to 1 hour",
+    "dates": "Mar 2 - Mar 30",
+    "desc": "Henry James's <em>Turn of the Screw<\/em> is widely regarded as the greatest ghost story ever told, and certainly the one that's had the most effect on subsequent literature, high and low. IMDB lists 18 movie versions of the novella, and it has influenced writers from Edith Wharton to Stephen King (to say nothing of movies like <em>Poltergeist<\/em> and <em>The Sixth Sense --<\/em> and Benjamin Britten's opera). The fascinating thing about the story is that every reader is sure they know what happens in it, and yet readers disagree strongly about just that -- in particular about whether the ghosts exist or not.\n\nThe story originally came out in twelve weekly installments in <em>Collier's Weekly<\/em> in 1898, each with a cliffhanger ending, and it would be nice to have twelve weeks to do it. Although we don't we can still get something close to the original experience. The first installment is very short, so what we'll do is discuss the first three installments in the first lecture, the second three in the second lecture, and then two installments a week for the last three lectures. I will share all twelve installments in files made from screen-grabs of the original <em>Collier's<\/em> magazine, but if you prefer it's also possible to buy, on ABE Books, a recent printing of <em>Turn of the Screw<\/em> which reproduces that original version.\n\n<em>The Turn of the Screw<\/em> is one of the spookiest works of literature ever written. It's not just about spookiness: its very existence is spooky, and that's what we'll be focussing on.",
+    "notes": [],
+    "materials": "A copy of <em>The Turn of the Screw<\/em>.",
+    "styleCat": "More lecture",
+    "bio": "Billy Flesch is Professor of English at Brandeis University, where, among other courses, he teaches Shakespeare, advanced Shakespeare, and the theory and practice of close reading. He is the author of three books, one of which was on <em>New Yorker<\/em> book critic James Wood's list of the ten best books of the year. He has been teaching at BOLLI for about twenty years."
+  },
+  {
+    "title": "The Human Measure of AI: Understanding AI Through Metaphor and Allusion",
+    "code": "SCI2-5b-Tue1-S27",
+    "subject": "SCI",
+    "length": "5b",
+    "day": "Tuesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "John Day",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "About one hour per week: 10–20 pages of short readings or excerpts, plus an optional brief experiment with an AI chatbot to bring to class discussion.",
+    "dates": "Apr 13 - May 18 (No class Apr 27)",
+    "desc": "Leonardo’s <em>Vitruvian Man<\/em> placed the human figure at the center of all measurement. This course asks how we should measure artificial intelligence, and answers: by the human standard. That means judging AI not by technical benchmarks or by the hopes and fears surrounding it, but by what it actually does for the people who use it, with human judgment as the final measure. Most of us now use ChatGPT, Claude or Gemini, yet few of us have a clear picture of what these tools actually are.\n\nThis course offers that picture without equations or jargon. We will turn the human–AI relationship like a diamond, examining it from four angles through metaphor and literary allusion. From one angle you are Prospero, commanding a servant spirit of vast but entirely directed power, and Champollion, checking every line before trusting the translation. From another, the AI is a mirror that talks back, wholly dependent on what humans have written. From a third, it is a radio without a body, able to describe a thunderstorm it has never felt. From a fourth, we find that Shaw, Mary Shelley, Borges, L. Frank Baum and Goethe anticipated today’s questions about creation, responsibility, trust and runaway systems long ago.\n\nEach session combines a short illustrated presentation, interactive visualizations, live demonstrations with an AI chatbot, and plenty of discussion. No technical background is required—only curiosity.\n\nParticipants will leave able to explain in plain language how these tools work, write better prompts, recognize when an answer needs checking, and think clearly about the larger questions AI raises. The aim is neither to oversell AI nor to make anyone anxious about it, but to replace mystery with understanding—because that clarity is power.",
+    "notes": [],
+    "materials": "No books or movies need to be purchased. All materials will be provided on a class website or by email links. These include the illustrated course presentation, interactive visualizations, and short readings such as excerpts from George Bernard Shaw’s <em>Pygmalion<\/em> and Mary Shelley’s <em>Frankenstein<\/em>, Goethe’s poem “The Sorcerer’s Apprentice,” and Jorge Luis Borges’ story “The Library of Babel,” along with brief video clips such as the “Sorcerer’s Apprentice” sequence from <em>Fantasia<\/em>.<br>Participants are encouraged, but not required, to bring a laptop, tablet or smartphone with access to a free AI chatbot such as ChatGPT, Claude or Gemini.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "John Day is an educator and facilitator at BOLLI, where he leads the AI Literacy Special Interest Group and a Current Events Discussion Group and serves on the Technology Committee. With a background in statistical physics and biophysics, he develops AI literacy curriculum and interactive visual tools designed for lifelong learners, and he has presented on AI to BOLLI and other community groups. This course grows out of his talk “The Human Measure of AI.” He believes a new technology is best approached with neither hype nor fear, but with clear thinking and good conversation."
+  },
+  {
+    "title": "Race Relations and Religion in American History: An Exploration",
+    "code": "HG10-REL-10-Tue2-S27",
+    "subject": "HG",
+    "length": "10",
+    "day": "Tuesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Saul Schapiro",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "1-2 hours per class",
+    "dates": "Mar 2 - May 18 (No class Apr 6, Apr 27)",
+    "desc": "Martin Luther King Jr. famously said that 11:00am Sunday was the most segregated hour in Christian America.\n\nThis course will examine the history of the relationship of religion to race in American history. In the post-WWII era, the most powerful group in our country were known as WASPs (White Anglo-Saxon Protestants). This had been the case since the time of the Pilgrims in the early 1600s.\n\nThe question we will explore is: Where did and do people of color fit into this world?\n\nWe will look at race and religion in different periods: colonial America, the period after the Revolution leading up to the Civil War, the Civil War and Reconstruction, the resegregation of America after the turn of the 20th century, the post-WWII period, and the present.\n\nThe course will also explore the role of religion in the Black community, religion and the slave, the rise of the Black Church, its cultural and political influence on society, the role it played in the Civil Rights Movement and is continuing to play in our politics (including in the 2026 mid-term election just concluded).\n\nWe will examine the Black Muslim movement (Elijah Muhammed, Malcolm X, and Muhammed Ali) and the phenomenon of the adoption of Islam by public personages such as Kareem Jabbar and our own Jalen Brown.\n\nThis survey course will provide some familiarity with the subject matter that can serve as the basis for further exploration by participants on their own and/or for future courses.",
+    "notes": [],
+    "materials": "A course website will provide materials.",
+    "styleCat": "More discussion",
+    "bio": "Saul Schapiro, a (mostly) retired attorney, is a graduate of City College of New York and Harvard Law School. His private practice included litigation, corporate, and transactional work during which he represented the Boston Redevelopment Authority and the Massachusetts Association of Approved Private Schools. He also served as General Counsel to the AFL-CIO Housing Investment Trust. Mr. Schapiro has taught courses at BOLLI discussing significant US Supreme Court Cases dealing with racial and economic issues, the political structure of the US, the status of women, and the relationship of religion to politics in American history."
+  },
+  {
+    "title": "Art and Society in the Dutch Golden Age",
+    "code": "ART2-10-Tue2-S27",
+    "subject": "ART",
+    "length": "10",
+    "day": "Tuesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Suzanne Art",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "About one and a half hours of preparation per week",
+    "dates": "Mar 2 - May 18 (No class Apr 6, Apr 27)",
+    "desc": "The Dutch Golden Age began when the Netherlands gained independence from Spanish rule. Spanning the 17th century, it was a period of unparalleled Dutch dominance in global trade. With a prosperous and largely literate merchant class, demand for art exploded exponentially.\n\nUnlike the rest of Baroque Europe, which favored religious and royal grandeur, Dutch art of this period focused on secular subjects. Rembrandt, the definitive master of the period, is revered for the realistic detail and psychological depth of his portraits. Jan Vermeer is celebrated for the \"pearly\" light and scientific precision in his intimate domestic scenes. Frans Hals prioritized immediacy, animation, and visible brushwork, capturing a fleeting moment of laughter, conversation, or a sideways glance in his colorful portraits.\n\nAnd there were many others. Clara Peeters, considered a founder of the still-life genre, depicted the luxury food items savored by the wealthy with hyper-realistic detail. Jan Steen painted satirical scenes advocating for moderation and warning against the dangers of wealth. Jacob van Ruisdael enlivened landscape art through dramatic, emotive scenes of nature. Judith Leyster was the first woman to be admitted as a “master artist” to the Haarlem Guild of St. Luke in 1633 - a rare status allowing her to run her own studio, take on male apprentices, and sell her lively genre scenes professionally.\n\nIn this course, we will learn about this fascinating period in history and analyze how the great Dutch artists depicted the society that was rapidly redefining itself while in the throes of globalization.",
+    "notes": [],
+    "materials": "All materials will be provided on a class website or by email links.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Suzanne Art has always loved art, language, and history. Her favorite pastime is experiencing paintings in art museums. She has a BA in history, an MA in French, and an MA in teaching. She taught history for 16 years at a private school. During that time, she also wrote a series of twelve history books, a major feature of which is the study of the art of a given culture. Nowadays, she takes great pleasure in sharing her love of art history with groups of enthusiastic seniors. She has taught many art history courses at BOLLI over the years."
+  },
+  {
+    "title": "An Introduction to the Grimms' Fairy Tales &amp; Some Varied Interpretations",
+    "code": "LIT10-5a-Tue2-S27",
+    "subject": "LIT",
+    "length": "5a",
+    "day": "Tuesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Terry Lee",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "two hours",
+    "dates": "Mar 2 - Mar 30",
+    "desc": "Through an introductory look at some of the iconic Grimms' tales, we will explore ways of understanding the stories beyond common nursery school interpretations. Brothers Jacob and Wilhelm Grimm first published <em>Kinder- und Hausmärchen<\/em> (i.e., <em>Children's and Household Tales<\/em>) in 1812, and many of the stories depict violence and long-suffering heroes and heroines. We will consider why children, who are familiar with modern-day sanitized tales (i.e., Disney versions), are also drawn to Grimms' versions, some of which feature murder, incest, and mutilation.\n\nTo expand upon our own responses to the tales, we will use the insights of folk tale experts Jack Zipes, Maria Tatar, and Verena Kast, as well as insights from the psychological perspectives of Sigmund Freud, Carl J. Jung, and Karen Horney.\n\nWe will begin by looking at some of the many interpretations of <em>Little Red Riding Hood<\/em> (aka the Grimms' <em>Little Red Cap<\/em>) and how the tale speaks to us on a few levels, including that of the mother-daughter relationship. We will explore a father-daughter relationship, and its incestuous implications, in the Grimms' <em>Thousandfurs.<\/em> In our readings of <em>The Juniper Tree<\/em> and <em>The Spirit in the Bottle<\/em>, we will take a look at Greek mythological antecedents, Philomela and Tereus and Mercury, where mysterious transformations occur. Through discussion, we will explore both our personal responses and those of folklorists and psychologists to give us a richer understanding of the tales noted above as well as a few more.",
+    "notes": [],
+    "materials": "• <em>Grimms’ Tales for Young and Old: The Complete Stories.<\/em> Ralph Manheim, translator. 1983. (ISBN-13: 978-0385189507; ISBN-10: 0385189508) The Kindle version of this book became available in 2011.<br>Note: For this course, please be sure to get the Manheim translation and not a book with a similar title but different translator.<br>• <em>The Hard Facts of the Grimms’ Fairy Tales: Expanded Edition<\/em> by Maria Tatar. Princeton University Press, 2019. (ISBN-13: 978-0691182995, ISBN-10: 069118299X)<br>Any other materials will be posted online by the SGL as pdfs that will be available at no cost via links to an online syllabus.",
+    "styleCat": "More discussion",
+    "bio": "Terry Lee, Ph.D., is a retired professor of literature who has taught courses in psychological approaches to literature, including fairy tales. He had a varied academic career, specializing in 17th- and 18th-century British literature, feminist and men's-studies approaches to literature, and journalism (his first career was as a journalist). He also has published in the gerontology field about his work documenting in video the lives and trials of seniors. He is a volunteer at Hebrew Senior Life Hospice Care in Dedham, where he produces life-story legacy videos for patients."
+  },
+  {
+    "title": "AI and Literature: The Meaning of Personhood",
+    "code": "LIT1-5a-Tue2-S27",
+    "subject": "LIT",
+    "length": "5a",
+    "day": "Tuesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Pam Adams",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Class members can spend 2 hours or more depending on their level of interest. The focus of the class will be reading the text or viewing episodes and as well as reviewing materials on the website.",
+    "dates": "Mar 2 - Mar 30",
+    "desc": "From Shelley’s <em>Frankenstein<\/em> to Ishiguro’s <em>Klara and the Sun<\/em>, humans have spent two centuries imagining artificial beings and contemplating the associated moral questions. Against the backdrop of today’s rapidly evolving AI field, this course explores how contemporary technologies are reshaping that tradition. In five discussion-centered sessions, we place Martha Wells’s award-winning novella <em>All Systems Red<\/em> and its Apple TV adaptation, <em>Murderbot<\/em>, in conversation with key narrative lineages: robot and AI stories, corporate dystopias, and outsider perspectives, while asking what happens when an intensely interior first-person voice is translated to the screen.\n\nAt the center is a deceptively simple question: what does freedom mean for someone who has never had it, and what responsibilities follow? As artificial intelligence moves toward reality, these questions feel newly urgent.\n\n<em>All Systems Red<\/em> offers a fast-paced, witty, and philosophically rich exploration of autonomy, personhood, and moral agency through an unlikely narrator: an artificial being that has secretly overridden its own control system. Though it insists on detachment, the story repeatedly places the artificial being in situations that demand judgment, risk, and care while navigating systems of power, surveillance, and constraint.\n\nTogether, the novella and its adaptation revisit enduring debates about human-made beings, rights, difference, and ethical responsibility, while also inviting us to consider how individuals act within structures that limit freedom, information, and trust. Each session combines brief framing with close, text-based discussion, offering participants new ways to think about speculative fiction, adaptation, and the evolving question of what it means to be an individual.",
+    "notes": [],
+    "materials": "<em>All Systems Red<\/em> by Martha Wells (paperback, ISBN-10: 9780765397539).<br>Apple TV+ <em>Murderbot<\/em> (2025, 10 episodes), about $12.99/month; subscription and cancellation links will be sent in the welcome letter.",
+    "styleCat": "More discussion",
+    "bio": "Pam Adams joined BOLLI during the pandemic and is an SGSC liaison. She spent the first half of her career as a management consultant and later moved into nonprofit work. These days she spends her time reading and learning all sorts of things she never had time to explore while she was busy working and raising a family. A lifelong, avid reader across genres and periods, she is especially interested in how stories handle representation and how genre fiction can illuminate ethical questions about work, power, identity, autonomy, and what it means to be free."
+  },
+  {
+    "title": "Pick Up Where You Left Off: Build Your Own AI Project",
+    "code": "AI2-5b-Tue2-S27",
+    "subject": "AI",
+    "length": "5b",
+    "day": "Tuesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "The AI Collective Group",
+    "modality": "in-person",
+    "style": "Hands-on learning.",
+    "prep": "30 minutes per week",
+    "dates": "Apr 13 - May 18 (No class Apr 27)",
+    "desc": "ChatGPT, Claude, and Gemini can now remember things about you, but they decide what to keep, and much of it blends together. A project gives you a dedicated space for one part of your life, built from the documents and instructions you choose, so the AI works from the right information, not a general impression of you, and is ready to pick up where you left off.\n\nOver five sessions, you'll build your own project hands-on, with instructor help in the room.\n\nYou can build projects for what matters most, such as a health organizer for appointments and care or a financial space for advisor meetings, and for what you enjoy, such as a manuscript editor, family archive, or travel planner.\n\nWhat you'll learn: how to set up a project using free GenAI tools, write instructions that shape the AI's responses, and upload documents. Safety comes first: redacting documents, privacy settings, what never to upload, and how to check AI answers before acting on them.\n\nWhat you'll take home: a working project built around your life, and the confidence to build the next one yourself.\n\nBefore you come: AI Edge/Advantage completion or regular AI use, and comfort uploading files. Bring a fully charged laptop or tablet and a project you would like to tackle with GenAI tools.",
+    "notes": [
+      "Special note: The prerequisite for this course is completion of AI Edge/Advantage in previous term OR regular AI use. If you are unsure about your preparedness, please contact bolli@brandeis.edu prior to the registration deadline. This course requires students to bring their own charged laptop to class. IPads and mobile phones are not appropriate for the class."
+    ],
+    "materials": "Fully charged laptop required (no iPhones/ iPads/tablets). All materials via in-class handouts. Only Free AI tools (ChatGPT, Gemini, Claude, Perplexity) via browser will be used. Questions: bolli@brandeis.edu.",
+    "styleCat": "Hands-On",
+    "bio": "Kim McCormick leads The AI Collective Group, which offers hands-on AI literacy workshops designed to help learners at all levels build practical, confident skills with today's leading AI tools."
+  },
+  {
+    "title": "Genocide on the Screen: Confronting the Unthinkable",
+    "code": "FILM1-10-Tue3-S27",
+    "subject": "FILM",
+    "length": "10",
+    "day": "Tuesday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "John Michalczyk",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "2-3 hours a week to allow for viewing films and reviewing readings",
+    "dates": "Mar 2 - May 18 (No class Apr 6, Apr 27)",
+    "desc": "How can we understand mass murder most often sponsored or permitted by a government? When Raphael Lemkin, a Polish-Jewish lawyer and activist, introduced the term in 1944, the world had already experienced countless genocides with the biblical account of Herod’s massacre of young Jewish males being one of the earliest documented. America does not have clean hands when we look back at slavery and our attempts to eliminate Native Americans.\n\nIt is difficult to balance the need to confront authentic and realistic images with the voyeuristic tendencies of human nature. We fear and loathe, often simultaneously, the depictions of bloody massacres. Yet important films have gained wide attention over the past half-century, exposing millions to brutality in <em>Schindler’s List, The Pianist, The Killing Fields,<\/em> and <em>Hotel Rwanda.<\/em> Several of these acclaimed films are included in this course which serves as a visual and historical witness to this scar on society’s conscience.\n\nThrough brief presentations, readings and analysis of poignant films on the plight of Native Americans, the controversial Armenian genocide, the Holocaust aftermath, the killing fields of Cambodia, and the Hutu-sponsored massacres in Rwanda, we will wrestle in our discussions with the driving mechanisms and tragic legacy of genocide and ethnic cleansing.",
+    "notes": [],
+    "materials": "<em>A Problem From Hell: America and the Age of Genocide<\/em> by Samantha Power (available in paperback), one chapter per week.<br>Additional articles and excerpts will be provided by the SGL.<br>All films are available free or for a nominal fee:<br><em>Watchers in the Sky, Everyone’s Not Here, Nanking, Night and Fog, The Killing Fields, Hotel Rwanda<\/em> and others, and some optional films.",
+    "styleCat": "More discussion",
+    "bio": "John Michalczyk earned a B.A. and M.A. from Boston College, a Masters of Divinity from the Weston Theological Seminary, and a Ph.D. from Harvard with a thesis on propaganda, film, and art during the Spanish Civil War. He has taught courses in film, literature, theology, and philosophy at Boston College and has served as Chair of the Fine Arts department and Director of Film Studies. He has written books on subjects including ethics in the Third Reich and human rights in the Soviet Gulag and has produced a wide range of documentary films on the Holocaust, antisemitism, and conflict resolution."
+  },
+  {
+    "title": "AI: Edge",
+    "code": "AI1-5a-Tue3-S27",
+    "subject": "AI",
+    "length": "5a",
+    "day": "Tuesday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "The AI Collective Group",
+    "modality": "in-person",
+    "style": "Some lecture and discussion with mostly hands-on exercises.",
+    "prep": "Approximately 30-45 minutes per week practicing skills learned in class",
+    "dates": "Mar 2 - Mar 30",
+    "desc": "Most people who've used ChatGPT think they understand AI. Most of them are wrong and it's not their fault. They just haven't been shown what they're missing. Yet. In five focused sessions, you'll stop guessing and start using ChatGPT, Claude, Perplexity, and Gemini the way people who get results do, with strategy, confidence, and zero wasted time. You'll leave excited to keep going. This isn't about dabbling. It's about building AI fluency that compounds your effectiveness every single day, whether you're at work, running a business, or just want AI to work for your life.\n\nYou'll develop: Smart tool selection, knowing exactly which AI handles specific tasks best; Strategic prompting skills that consistently deliver results you actually need; Seamless workflow integration for research, communication, and problem-solving; Privacy safeguards and legal awareness so you can innovate without risk; Efficiency breakthroughs that free up hours for what matters most.\n\nCourse Outcome: A personalized AI toolkit, practical techniques you'll use immediately, and the confidence to keep evolving as these tools do. You'll think differently about what's possible.\n\nSuggested Prior experience: Comfort navigating your computer (opening browser windows, navigating the internet, accessing downloads/files); Comfort handling everyday digital tasks (Zoom, email, browsers, troubleshooting small issues); Confident taking on a new digital skill; No prior AI experience but feel confident learning.",
+    "notes": [
+      "Special note: This course requires students to bring their own charged laptop to class. IPads and mobile phones are not appropriate for the class."
+    ],
+    "materials": "Fully charged laptop required (no iPhones/iPads/tablets). All materials via in-class handouts and an emailed resource guide after final class. Only Free AI tools (ChatGPT, Gemini, Claude, Perplexity) via browser will be used. Questions: bolli@brandeis.edu.",
+    "styleCat": "Hands-On",
+    "bio": "Kim McCormick leads The AI Collective Group, which offers hands-on AI literacy workshops designed to help learners at all levels build practical, confident skills with today's leading AI tools."
+  },
+  {
+    "title": "Roma Aeterna: Its People, Its Buildings, Its “Invisibles”",
+    "code": "HG9-5a-Tue3-S27",
+    "subject": "HG",
+    "length": "5a",
+    "day": "Tuesday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Steven Ostrow",
+    "modality": "in-person",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "2-3 hours, 40-60 pages of reading per week",
+    "dates": "Mar 2 - Mar 30",
+    "desc": "“Roma Aeterna” is indeed the eternal city. With a population of nearly one million across some five centuries, Rome was long the most populous city in the Western world, and her surviving monuments impress by their sheer quantity and breathtaking grandeur: Versailles-scale palaces for megalomaniacal Emperors, boasting exquisite craftsmanship (frescoes, mosaic, marble ornamentation, sculpture); the emperors’ two over-the-top mausolea; and their colossal triumphal arches and spectacular sculpted columns celebrating imperial virtues.\n\nBut Rome also held tens of thousands of “high-rise” apartment blocks (the sole survivor soon to become publicly accessible for the first time ever), and some 2000 grand “single-family” houses. It had sprawling open spaces and majestic buildings serving commercial, judicial, and political aims; oversized facilities for public entertainment and cultural edification, both “high”- and “low-brow”, and for bodily pleasures: the Colosseum, the Circus Maximus, and enormous public bath buildings. Rome had countless temples, including the largest from antiquity, plus the miraculously intact Pantheon. Its eye-popping infrastructure included sewers, aqueducts, mighty fortifications, highways, Tiber bridges, and maritime harbors.\n\nBut behind all this visible “built environment” of such gargantuan scale lie essential “invisibles” that are key to answering our central question: How did the city’s people actually live -- from emperors and aristocracy, to “regular” citizens, to the city’s hundreds of thousands of slaves and freed slaves? By considering the physical remains, and with the help of Roman authors like Juvenal, stone-cut inscriptions, and painted announcements and scratched graffiti from Pompeii, we hope to find our answer.",
+    "notes": [],
+    "materials": "Required: <em>Daily Life in the Roman City<\/em>, Gregory S. Aldrete. U.Oklahoma Press. 2009. ISBN 978-0806140278 (pbk.); wide variety of prices at Amazon from “good” to “like new” $24-$33",
+    "styleCat": "More lecture",
+    "bio": "Steve Ostrow joined BOLLI in 2019 after a half century teaching Greek and Roman studies. He holds undergraduate and graduate degrees from Brown University and the University of Michigan, held a fellowship at the American Academy in Rome from 1973-1975, and lived in Italy for many years. Beginning in 1970, Steve has led dozens of archaeological study tours across Italy and Greece. After 27 years on the MIT history faculty, he retired in 2020. Since spring 2023 he has taught BOLLI courses on Pompeii, ancient slavery, and monumental Rome. Steve looks forward to digging deep again with BOLLI comrades."
+  },
+  {
+    "title": "You've Written the Pieces—Now What? Building a Memoir from Short Personal Writing",
+    "code": "WRI1-5a-Tue3-S27",
+    "subject": "WRI",
+    "length": "5a",
+    "day": "Tuesday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Barbara L. Jordan",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion. Workshop-based: short instruction, guided discussion, and selective sharing of participants’ work. A small enrollment (ideally 12) would allow meaningful discussion of each participant’s developing project.",
+    "prep": "Approximately 2–3 hours per week, primarily reviewing, organizing, and revising the participant’s own existing writing, plus occasional short readings or planning exercises.",
+    "dates": "Mar 2 - Mar 30",
+    "desc": "Many BOLLI writers have accumulated strong 500-word memoir pieces in writing classes. Then comes a harder question: What can I make from all this? This course begins where a prompt-based memoir workshop ends. Participants should arrive with a body of personal writing—finished or unfinished—and an interest in shaping it into something larger.\n\nWe will look for recurring themes and a narrative through-line, experiment with structure, decide what belongs and what is missing, and learn how short pieces can be expanded, linked, or revised into chapters or sections. We will also discuss the real-world process of moving from a manuscript-in-progress to a finished project: working with an editor, seeking traditional publication when appropriate, self-publishing, publishing serially on platforms such as Substack, or creating a book for family and friends.\n\nThis is not a course in producing a new 500-word piece each week. It is a practical workshop in giving the writing you already have a larger shape and a future. By the end, each participant will have a working structure and a concrete plan for continuing the project.",
+    "notes": [],
+    "materials": "Participants will bring their own previously written personal pieces. Short readings, examples of memoir structures, sample project maps/tables of contents, and other handouts will be provided by email or on a class website. No required book purchase is anticipated. All materials will be provided on a class website or by email links.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Barbara L. Jordan is a songwriter, music publisher, author, and longtime teacher of creative work. She has taught at BOLLI, Berklee College of Music, Brandeis University, and the 92nd Street Y. Her music has been used in television and films including <em>The Sopranos<\/em>, <em>Being John Malkovich<\/em>, <em>Analyze This<\/em>, <em>CSI<\/em>, and <em>The Good Wife<\/em>. She is the author of <em>Songwriters Playground<\/em> and is completing a memoir developed in part from short pieces first written in memoir workshops. Her experience moving from individual pieces to a full manuscript with an editor forms the basis of this course."
+  },
+  {
+    "title": "Data, Data Everywhere. Is There a Drop of Meaning to Drink?",
+    "code": "SCI1-5b-Tue3-S27",
+    "subject": "SCI",
+    "length": "5b",
+    "day": "Tuesday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Jerry Baum",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "1 hour/week or less, including reading online material, performing at-home activities, and looking for data examples in media to bring to class.",
+    "dates": "Apr 13 - May 18 (No class Apr 27)",
+    "desc": "When I heard there were 1,286 measles cases in Pennsylvania by October 2026 I ﻿said \"So what?\". It’s not that I’m cold-hearted. I just don’t know what that number <em>means<\/em>. Is 1,286 a lot or a little? Are cases increasing or decreasing?\n\nWe are bombarded daily with data. Data tell stories. This course will help you better understand those stories as told with numbers and graphical displays. To accomplish this, we will follow data from its collection, to its descriptions, to its presentation.\n\nThe course begins with historical context so you can appreciate that using data to understand the physical world is a relatively recent concept, only since about 1700, first applied by Isaac Newton. Then, we’ll discuss how data are collected by counting, measuring, and sampling. Once collected, data are described by both a single ‘best’ number and by the variability of that ‘best’ number. We’ll see how controlling variability in industrial processes enabled American engineer W. Edwards Deming to propel Japan’s industrial base, decimated by World War II, into an economic powerhouse.\n\nFinally, we will look at how tables, graphs, and pictorial representations can compare data, illustrate trends, and show relations. We’ll see how the cause of London’s 1853 cholera outbreak was identified by Dr. John Snow’s effective presentation of mortality data.\n\nThis course is aimed at non-technical students looking to understand the stories behind the numbers. Learning activities will include online readings, SGL presentations, classroom discussions, examples from current events, and simple data-related activities performed at home.",
+    "notes": [],
+    "materials": "A course syllabus will be provided which will include links to on-line readings, videos, at-home activities, and questions to guide participants’ reading.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Jerry Baum is a science communicator, who can speak \"science\" to both technical and non-technical audiences, whether high school students, research colleagues at conferences, museum visitors, or BOLLI members. Jerry has degrees in physics and education. He taught high school physics for ten years and then spent twenty-seven years as a researcher at MIT Lincoln Laboratory. While at Lincoln, Jerry volunteered on two collaborations with the Museum of Science, playing a key role ‘translating’ between Lincoln engineers and Museum staff members. At BOLLI, he has taught well-received courses on motion, light, and data, using a Mr. Wizard-style approach."
+  },
+  {
+    "title": "The Art of Architecture: Stability, Utility, and Beauty",
+    "code": "ART10-5b-Tue3-S27",
+    "subject": "ART",
+    "length": "5b",
+    "day": "Tuesday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Lawrence Schwirian",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Two to three hours per week.",
+    "dates": "Apr 13 - May 18 (No class Apr 27)",
+    "desc": "Architecture is fundamentally a visual art, yet it differs from all others: a building’s success depends not merely on aesthetics, but on how skillfully it resolves competing demands, site constraints, and human needs.\n\nTo evaluate what makes architecture succeed or fail, this five-week course uses the classical framework first established by the 1st-century BCE Roman architect Vitruvius—<em>firmitas<\/em>, <em>utilitas<\/em>, and <em>venustas<\/em>—famously translated in 1624 by Sir Henry Wotton as firmness, commodity (utility), and delight (beauty).\n\nEach week, we will examine how these virtues intersect with essential contextual questions:\n\n• Who set the agenda—client, architect, user, or the public?<br>• What defined the design challenge—building type, budget, or zoning and regulation?<br>• Where did it take shape—considering climate, terrain, and urban fabric?<br>• When was it built—and how did contemporary technology, materials, and culture enable it?<br>• Why was it conceived—out of practical necessity, financial gain, or civic vanity?\n\nPaired with an introduction to key late-19th and 20th-century architectural movements and styles, these critical questions will guide our discussions as we learn to read, critique, and appreciate the built environment.",
+    "notes": [],
+    "materials": "Class preparation will require viewing videos on YouTube. Links will be provided by the SGL.",
+    "styleCat": "More discussion",
+    "bio": "Lawrence Schwirian is a retired architect who worked on projects large and small for over fifty years while employed at several firms, including The Architects Collaborative, Skidmore Owings &amp; Merrill/Boston, Sasaki Associates, The Stubbins Associates, and Don Hisaka &amp; Associates. He taught a course on architecture at BOLLI in 2018."
+  },
+  {
+    "title": "Picturing Crisis: Art and the Environment",
+    "code": "ART8-5b-TueEve-S27",
+    "subject": "ART",
+    "length": "5b",
+    "day": "Tuesday",
+    "period": "Evening",
+    "time": "6:30-7:55 PM",
+    "sgl": "Emily Leifer",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "1-2hrs a week",
+    "dates": "Apr 13 - May 18 (No class Apr 27)",
+    "desc": "This course investigates the part art has played in confronting environmental challenges from the late 19th century to the present. From critiques of pollution during the height of the Industrial Revolution to anxieties surrounding resource depletion in the 1970s and the urgent realities of today's climate crisis, this course will explore how artists have used different techniques to shape our understanding of environmental issues. We will see that artists have used paintings of pristine landscapes, photographs of despoiled ones, sculptures made of waste, and even farming practices to stimulate imaginations and motivate people to participate in the safeguarding of their environment.\n\nIn our first week, we will examine realistic depictions of the landscape by 19th-century painters like Thomas Cole and contemporary photographers such as Edward Burtynsky. In the second week, we will look at artwork placed within the landscape itself, including sculptures like the Postcommodity collective’s <em>Repellent Fence (2015)<\/em> and farming and gardening based works like Agnes Denes' <em>Wheatfield – A Confrontation (1982)<\/em>. The following week, we will investigate how artists like Hans Haacke and Olafur Eliasson focus viewers’ attention on the interactions between different elements of the environment by bringing water, ice, and fog into the museum space. Next, we will see how activists/artists like Mierle Laderman Ukeles work directly within institutional infrastructures to advocate for change. In the final week, we will learn how sculptors like Tara Donovan use plastic and petroleum to confront issues of waste and resource extraction.",
+    "notes": [
+      "Please note the day and time. This is an evening class."
+    ],
+    "materials": "All materials will be made available on class website",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Emily Leifer received her PhD in the History of Art from Bryn Mawr College. She is excited to be back at Brandeis (albeit virtually), where she fought to save the Rose Art Museum and received her BA in Art History and European Cultural Studies. She received an MA in the History of Art from Williams College. She has taught at Montclair State University and Seton Hall University. Her work has been published in the <em>Journal of the Archives of American Art<\/em> and supported by the Getty. At BOLLI, she has taught Understanding Abstract Art and Art in the 1960s."
+  },
+  {
+    "title": "Glimpses of Other Worlds: Poems in Translation",
+    "code": "LIT13-10-Wed1-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Wednesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Jan Schreiber",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Several translations of the same text may be involved. Expect to spend at least two hours of preparation each week.",
+    "dates": "Mar 3 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "Beyond the vast body of poetry in English, which spans centuries, there are other worlds largely unknown to us: the works in other languages, ancient and modern, translated with sometimes striking dexterity. The challenge of reproducing both the meaning and the music of a poem in a new language is legendary. This course will look at some of the most successful examples, drawn from both ancient and modern work, and from many languages. Along the way we will gain insight into the visions of the original writers and the ingenuity of the translators who made their poems come alive in a new world.\n\nWe’ll look at works by the Chinese poets Bai Juyi and Du Fu; the Greek poets Sappho and Homer; and the Latin poets Virgil and Martial. From Italian we’ll examine work by Petrarch, Dante, Leopardi, and Pascoli. We’ll spend a session with the remarkable Mexican poet Juana Ines de la Cruz, and another on poets Borges, Paz, Neruda, and Vallejo. From Russian we’ll read works of Pushkin and Brodsky, and from German, poets Hölderlin, Goethe, Rilke, and Brecht. We’ll conclude with a session on French poets Baudelaire and Mallarmé, and another on Paul Valéry. Studying these poems will help us understand what makes a poem work and what might make it fall flat. We’ll see how translators make sometimes inspired and sometimes desperate compromises. And we’ll encounter remarkable poems that are likely to live with us for many years.",
+    "notes": [],
+    "materials": "All poems to be discussed will be distributed with the syllabus. No texts are required, but students may wish to purchase or get from the library William Gass’s book <em>Reading Rilke<\/em> (Basic Books, 2000) and Jan Schreiber’s <em>The Poems of Paul Valéry<\/em> (Cambridge Scholars, 2021).",
+    "styleCat": "More discussion",
+    "bio": "Jan Schreiber (PhD Brandeis, 1972) taught at Tufts and UMass Lowell, edited a literary magazine (<em>Canto<\/em>), and inaugurated the Godine Press poetry chapbook series. A former poet laureate of Brookline (2015-17), he is the author of five books of poetry and many critical articles. He has been an SGL at BOLLI since 2012. He published <em>Sparring with the Sun<\/em> (criticism) in 2013 and <em>The Poems of Paul Valéry<\/em> (translations) in 2021. His critical book <em>Breath Lines: How Poems Work and Why They Matter<\/em> was published by LSU Press in 2025. He is an advisory editor for <em>Think<\/em> magazine."
+  },
+  {
+    "title": "The Fascinating History of Alcohol in America: Much More than Prohibition",
+    "code": "HG7-10-Wed1-S27",
+    "subject": "HG",
+    "length": "10",
+    "day": "Wednesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "David Moskowitz",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Average weekly reading is about 40-50 pages so approximately 2.5 hours. The reading is well spaced out so that no week is much larger than any other.",
+    "dates": "Mar 3 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "This course traces the absorbing history of alcohol in America, from colonial times and the Whiskey Rebellion, through various movements culminating with Prohibition and its repeal. The Temperance Crusade, spawned by religious zealots, morphed into a full-blown anti-alcohol campaign. This long chapter represents women's nascent political immersion, leading directly to the Suffrage Movement and its symbiotic relationship with Prohibition, concluding in passage of the 19th Amendment on the heels of the 18th Amendment. We'll study how an anti-saloon movement mushroomed into an anti-immigrant faction that polarized the nation to an extent comparable to today.\n\nWill Rogers said it best: \"Prohibition is better than no liquor at all.\" What makes this course fun is the special attention paid to fascinating characters, e.g. Carrie Nation and her 'hatchetations' (\"I smashed five saloons with rocks before I ever took a hatchet\"), Lydia Pinkham, Arnold Rothstein, Sam Bronfman, Al Capone, Eliot Ness, plus many of whom you're unaware, e.g. Izzy &amp; Moe, clownish Prohibition agents who made 20% of all Prohibition arrests in NYC. You'll learn how Prohibition caused the trade of Babe Ruth. We'll study in depth the issues and tactics that led to a law that fostered organized crime. Wayne Wheeler, head of the Anti-Saloon League yet forgotten today, became the most powerful man in America. Prohibition was thwarted not only via speakeasies but also through religious and medicinal exemptions. We'll conclude by discussing today’s prohibition laws. The SGL will use study questions, anecdotes and humor to promote vibrant discussion.",
+    "notes": [],
+    "materials": "<em>Last Call: The Rise and Fall of Prohibition<\/em> by Daniel Okrent<br>Additional materials will be provided by email links. This consists of excerpts from three different texts totaling 82 pages plus some original material created by the SGL on Al Capone and George Remus.",
+    "styleCat": "More discussion",
+    "bio": "David Moskowitz holds a B.S. degree from the Wharton School of the Univ. of Pennsylvania and a J.D. from Harvard. His legal career was spent predominantly as a general counsel, including 11 years as Brandeis’ initial general counsel. He has been leading courses at BOLLI since 2008. David has led both fiction-based and non-fiction-based courses. He encourages dynamic, vibrant class discussions and at times will play devil’s advocate to stimulate discussion. Be prepared to think."
+  },
+  {
+    "title": "Israel’s place in the Middle East: Covert and Overt Diplomacy",
+    "code": "HG5-10-Wed1-S27",
+    "subject": "HG",
+    "length": "10",
+    "day": "Wednesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Steven Klein",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "Two hours per week",
+    "dates": "Mar 3 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "While Israel’s relations with its Middle East neighbors have long been framed as a history of conflict, the reality has been far more complex. From collaboration with Jordan through secret ties to Sudan and to its relationship with the Shah of Iran, Israel was engaged diplomatically in the Middle East well before its 1979 peace treaty with Egypt. Decades of diplomacy bore further fruit in the 1990s and bloomed again with the Abraham Accords. Hence, for all the battles it has fought, a picture emerges that Israel has rarely been as diplomatically isolated as things would seem. This course will track the evolution of relations between Israel and its Arab and non-Arab Muslim neighbors, putting them in the context of both its foreign policy and domestic goals.",
+    "notes": [],
+    "materials": "I will provide a curated reading list to prepare for each class",
+    "styleCat": "More lecture",
+    "bio": "Dr. Steven J. Klein has taught about Israeli society and Jewish peoplehood since 1992 for programs ranging from Young Judaea Year Course to Tel Aviv University and Ben-Gurion University. He has been teaching online since 2020, both independently and for BOLLI, Case Western Reserve’s Siegal Lifelong Learning program, Duke OLLI and the Rabbi Samuel Scolnic Adult Institute. Raised in Minnesota and North Carolina, he moved to Israel in 1991. He is currently senior editor and contributor at <em>Haaretz English Edition<\/em>, living with his beloved family in Modi’in."
+  },
+  {
+    "title": "Conducting: What Is It?",
+    "code": "MUS4-5a-Wed1-S27",
+    "subject": "MUS",
+    "length": "5a",
+    "day": "Wednesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Laura Stanfield Prichard",
+    "modality": "in-person",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "1 hour: music listening, concert/video watching, short readings",
+    "dates": "Mar 3 - Mar 31",
+    "desc": "Join San Francisco Opera speaker &amp; San Francisco Symphony Chorus Assistant Conductor specialist Laura Stanfield Prichard to explore how a conductor shapes music and adds to your concert experience. Drawing examples from vocal and chamber music, students will improve their own musicianship, learning and refining some basic elements of conducting (live in class). We will examine influential orchestral conductors, mentor-teachers, and innovators, contrasting traditional European paths to the profession with new educational opportunities that have led to an explosion of young female conductors and new stars to watch.",
+    "notes": [
+      "Special note: This class will meet in person for the first four sessions. The final session on March 31 will meet on Zoom."
+    ],
+    "materials": "All videos, musical scores, and readings provided by the Instructor for free. Additional (optional) books will be recommended for purchase but not required.",
+    "styleCat": "More lecture",
+    "bio": "Dr. Laura Stanfield Prichard is the Dramaturg for the New York Philharmonic and a popular pre-concert speaker for Boston Baroque and the San Francisco Opera (since 1995). She is a faculty member at Brandeis, Tufts, Harvard, and BHCC and was a finalist for the 2019 Kurt Weill Award for writing on contemporary musical theater."
+  },
+  {
+    "title": "Beethoven, Berlioz, and the Music of Revolutionary France",
+    "code": "MUS5-5b-Wed1-S27",
+    "subject": "MUS",
+    "length": "5b",
+    "day": "Wednesday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Laura Stanfield Prichard",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "1 hour: music listening, concert/video watching, short readings",
+    "dates": "Apr 7 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "“Paris is burning!” Americans see this dramatic headline every year, and modern protests hearken back to “the” French Revolution, a period of radical social and political upheaval in France from 1789-99. Join San Francisco Opera &amp; Boston Baroque specialist Laura Stanfield Prichard to explore how classical music can carry themes of heroism and struggle, encourage revolutionary ideals, and paint musical portraits. What does it mean to be a patriotic, revolutionary composer? Beethoven collected French revolutionary music, so we will explore his youthful cantatas and songs (inspired by nationalistic music and current events) and his quotations of French tunes. During the 1830-40s, there were political revolutions all over Europe. Berlioz built on Beethoven’s successes and innovations, developing huge patriotic tableaux during France’s Second Republic and for the Crystal Palace in England. Main topics will be Beethoven’s teenaged cantatas, <em>Symphony No. 3<\/em> (re: Napoleon), <em>Fidelio<\/em> (re: the Marquis de Lafayette), Berlioz's cantatas and <em>Requiem<\/em>, <em>Harold in Italy,<\/em> and <em>Symphonie fantastique<\/em>.",
+    "notes": [],
+    "materials": "All videos and readings provided by the Instructor for free. Additional (optional) books will be recommended for purchase but not required.",
+    "styleCat": "More lecture",
+    "bio": "Dr. Laura Stanfield Prichard is the Dramaturg for the New York Philharmonic and a popular pre-concert speaker for Boston Baroque and the San Francisco Opera (since 1995). She is a faculty member at Brandeis, Tufts, Harvard, and BHCC and was a finalist for the 2019 Kurt Weill Award for writing on contemporary musical theater."
+  },
+  {
+    "title": "\"A Warm Bucket of Spit\": The History of the Vice Presidents of the United States",
+    "code": "HG6-10-Wed2-S27",
+    "subject": "HG",
+    "length": "10",
+    "day": "Wednesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Stephen Messinger",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion",
+    "prep": "1 ½ to 2 hours per week",
+    "dates": "Mar 3 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "John Nance Garner, 32nd Vice President of the United States, once described the job as a “warm bucket of spit.” This course explores the evolving role, influence, and significance of the vice presidency from the founding of the republic to the present day.\n\nOften described as an office “one heartbeat away” from the presidency, the vice presidency has ranged from a marginal constitutional afterthought to a position of substantial political power and policy influence. Through historical case studies, students will examine how individual vice presidents shaped—and were shaped by—the political, constitutional, and cultural contexts of their times.\n\nBeginning with the framers’ intentions at the Constitutional Convention, the course traces the early vice presidents who presided over the Senate but wielded little executive authority. Then, it examines pivotal turning points, including vice presidents who succeeded to the presidency through death or resignation, the emergence of the modern party system, and the impact of the 25th Amendment on presidential succession and disability. Special attention is given to moments when vice presidents cast decisive tie-breaking votes, served as key diplomatic envoys, or became central advisors within the executive branch.\n\nThe course also considers public perceptions of the office, its changing responsibilities, and debates over its democratic legitimacy and future direction. By the end of the course, students will have a deeper understanding of how the vice presidency reflects broader themes in the constitutional and political development of the United States.",
+    "notes": [],
+    "materials": "<em>The American Vice Presidency – From Irrelevance to Power<\/em> by Jules Witcover",
+    "styleCat": "More lecture",
+    "bio": "Steve Messinger has degrees in chemical engineering from Columbia University and spent his career in technical marketing. During his travels, plane time gave him the opportunity to read, become interested in, and finally passionate about history. While he has read widely on all Western history, he has had an ever-growing fascination with the formation of this country. He has read extensively and hopes to transmit some of the passion he has developed. This will be his 26th opportunity to be an SGL. All of the classes that he has led have concerned the formation of this country."
+  },
+  {
+    "title": "Current Events That Matter",
+    "code": "CE1-10-Wed2-S27",
+    "subject": "CE",
+    "length": "10",
+    "day": "Wednesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Lois Sockol",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Five to six news items will be sent to participants each week and this will take approximately one to two hours in a typical week.",
+    "dates": "Mar 3 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "We live in a complex time when what happens in one part of the world affects us all. This requires us to stay informed as the world rapidly changes. This course is designed to inform, to discuss current news stories, and to provide thoughtful analysis. In most sessions, our attention will be divided between world events and national news. Class members are encouraged to present reports, lead a class discussion on a current topic, and take part in group discussions. Interest in current events and keeping up to date with news are the only prerequisites.",
+    "notes": [],
+    "materials": "The course materials will include newspapers, videos, magazine articles, and the internet. Weekly readings will be sent out and participants are encouraged to send articles of interest.",
+    "styleCat": "More discussion",
+    "bio": "Lois Sockol taught children and adults for 28 years. Her undergraduate degree is from Boston University and her masters degree is from Lesley College. The bulk of Lois’ professional years were spent in the Newton Public Schools where she taught children and consulted to teachers. Lois was also an educational consultant to schools throughout New England. After retirement, Lois again became a student and a writer of short stories. Four of her short stories have been published. Retirement allows Lois to feed her Current Events habit. The nature of this course dictates it will always be current and challenging."
+  },
+  {
+    "title": "How to Take and Edit Awesome iPhone Photos! Technology Module Focusing on the iPhone Camera’s Features",
+    "code": "ART4-5a-Wed2-S27",
+    "subject": "ART",
+    "length": "5a",
+    "day": "Wednesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Ellen Foust",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "Up to an hour taking and editing photos.",
+    "dates": "Mar 3 - Mar 31",
+    "desc": "Are you disappointed with your iPhone photos? Are they out of focus or uninteresting? Would you like to create stunning pictures of children, pets, sunsets, flowers, reflections, and more using only your iPhone? If so, this course is for you!\n\nLearn to take photos no one will believe were taken with your phone! Each lively, interactive session will be divided into two sections: presentation of new concepts and interactive feedback on your own photos. You will become familiar with the technical features of your iPhone camera, including its built-in photo editing software. You will learn the artistic elements of a good photograph to hone your “seeing skills.” And you will share your homework photos and learn how to improve them.\n\nThis is a beginner photography course, but you should be comfortable experimenting with technology.\n\nStudents who have taken this course before are welcome back. Refresh your skills or learn to use the camera on an upgraded iPhone.\n\nWeek 5 is a nature photography field trip. Depending on the weather, we will either be outdoors in a wildlife sanctuary or indoors in a garden/flower store.\n\nNote: iPhone users only. All models welcome, although camera features differ on the various models. This class covers Macro Mode and Night Mode although iPhones predating the 13 Pro, depending on the model, do not have these features. This class does not cover advanced features on the iPhone 17 and 18–variable aperture, manual photographic controls, and Photographic Styles.",
+    "notes": [],
+    "materials": "Optional Text:<br><em>The iPhone Photography Book 2nd Edition<\/em> (paperback, 288 pages)<br>by Scott Kelby<br>Rocky Nook<br>ISBN: 979-8888144077<br>+/- $25 USD<br>Other optional materials (links to other books, YouTube videos, .pdfs) will be posted on a Google Site.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Ellen Foust is an award-winning Boston-based photographic artist and educator at the cutting edge of computational photography. Using only her iPhone’s camera, she creates striking landscapes and bold geometric compositions. She is known locally for her photographs of Newton’s Bullough’s Pond. Ellen serves on the Board of the Newton Art Association, co-chairs the Exhibition Committee of the Newton Camera Club, and shows her work in the Boston area at venues including the Griffin Museum of Photography, Bromfield Gallery, and Galatea Fine Art. She has mounted juried solo exhibitions at the Newton Free Library and Newton City Hall. To see her photos: www.ellenfoust.com; http://www.instagram.com/ellenfoustphotography"
+  },
+  {
+    "title": "Notable Supreme Court Cases of 2026",
+    "code": "HG11-5a-Wed2-S27",
+    "subject": "HG",
+    "length": "5a",
+    "day": "Wednesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Doug Wilkins",
+    "modality": "in-person",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "<strong>Preparation Time:<\/strong> 30 mins. or less.",
+    "dates": "Mar 3 - Mar 31",
+    "desc": "Last year, the U.S. Supreme Court addressed firearms regulation, digital searches, voting rights, independent federal agencies and birthright citizenship. Did the justices honestly try to determine what the constitution, precedent and facts require? Or do their decisions just reflect the majority’s policy preferences or partisan behavior? As one justice says, to answer these questions, we must “read the decision.” For seven of the court’s 2026 decisions, we will do that. Did the court’s majority stay within its judicial lane in each case? Did it jump existing guardrails or put its thumb on the scales? Did it respect the Civil War Amendments’ guarantee against “abridging” a citizen’s right to vote “on account of race, color, or previous condition of servitude”? The instructor is a retired trial court judge who previously briefed and argued cases in state and federal appellate courts, including once before the U.S. Supreme Court.",
+    "notes": [],
+    "materials": "All materials will be provided on a class website or by email links. Members have their choice of reading either “Executive Summaries” of each Supreme Court decision (about 4 pages each) or “Summaries by the Court” (about 8-10 pages).",
+    "styleCat": "More lecture",
+    "bio": "Doug Wilkins served as a judge of the Massachusetts Superior Court from 2010 to 2023. From 1983 to 1999, he held various positions with the Massachusetts Attorney General's Office. He then became a partner at Anderson &amp; Kreiger, LLP in Cambridge. In retirement, he has taught classes on the Supreme Court decisions of 2023, 2024, 2025 and 2026 for Village University in Concord, Lexington OWLL, Wellesley-Weston Lifetime Learning and Berkshire OLLI."
+  },
+  {
+    "title": "AI: Edge",
+    "code": "AI3-5b-Wed2-S27",
+    "subject": "AI",
+    "length": "5b",
+    "day": "Wednesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "The AI Collective Group",
+    "modality": "in-person",
+    "style": "Some lecture and discussion with mostly hands-on exercises.",
+    "prep": "Approximately 30-45 minutes per week practicing skills learned in class",
+    "dates": "Apr 7 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "Most people who've used ChatGPT think they understand AI. Most of them are wrong and it's not their fault. They just haven't been shown what they're missing. Yet. In five focused sessions, you'll stop guessing and start using ChatGPT, Claude, Perplexity, and Gemini the way people who get results do, with strategy, confidence, and zero wasted time. You'll leave excited to keep going. This isn't about dabbling. It's about building AI fluency that compounds your effectiveness every single day, whether you're at work, running a business, or just want AI to work for your life.\n\nYou'll develop: Smart tool selection, knowing exactly which AI handles specific tasks best; Strategic prompting skills that consistently deliver results you actually need; Seamless workflow integration for research, communication, and problem-solving; Privacy safeguards and legal awareness so you can innovate without risk; Efficiency breakthroughs that free up hours for what matters most.\n\nCourse Outcome: A personalized AI toolkit, practical techniques you'll use immediately, and the confidence to keep evolving as these tools do. You'll think differently about what's possible.\n\nSuggested Prior experience: Comfort navigating your computer (opening browser windows, navigating the internet, accessing downloads/files); Comfort handling everyday digital tasks (Zoom, email, browsers, troubleshooting small issues); Confident taking on a new digital skill; No prior AI experience but feel confident learning.",
+    "notes": [
+      "Special note: This course requires students to bring their own charged laptop to class. IPads and mobile phones are not appropriate for the class."
+    ],
+    "materials": "Fully charged laptop required (no iPhones/iPads/tablets). All materials via in-class handouts and an emailed resource guide after final class. Only Free AI tools (ChatGPT, Gemini, Claude, Perplexity) via browser will be used. Questions: bolli@brandeis.edu.",
+    "styleCat": "Hands-On",
+    "bio": "Kim McCormick leads The AI Collective Group, which offers hands-on AI literacy workshops designed to help learners at all levels build practical, confident skills with today's leading AI tools."
+  },
+  {
+    "title": "The Art of iPhone Photography: How to Level up your Photos with Awesome Compositions!",
+    "code": "ART5-5b-Wed2-S27",
+    "subject": "ART",
+    "length": "5b",
+    "day": "Wednesday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Ellen Foust",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "Up to an hour taking and editing photos.",
+    "dates": "Apr 7 - May 19 (No class Apr 21, Apr 28)",
+    "desc": "Are you disappointed with your iPhone photos? When something catches your eye, do you just point and shoot and then wonder why your photos don’t look great? If you would like to elevate your photos from meh to wow, then learning photographic composition is your path forward!\n\nEach lively, interactive session will be divided into two sections: presentation of new concepts and interactive feedback on your own photos. You will learn the key techniques for composing a photograph: which lens to use and where to stand to get an interesting angle. You will also learn effective compositional templates (often called “rules”), including the so-called Rule of Thirds, Direction, Symmetry, Frame within a Frame, Leading Lines, Simplicity and much more!\n\nThis course focuses on artistic aspects of iPhone photography. It picks up where How to Take and Edit Awesome iPhone Photos! Technology Module left off. And since it takes years to master photographic composition, students who have taken this course before are welcome back.\n\nNote: While this course is designed for iPhone photographers, since the focus is on artistic principles rather than technology, all photographers are welcome.",
+    "notes": [],
+    "materials": "Optional Text:<br><em>The Secrets to Creating Amazing Photos: 83 Composition Tools from the Masters<\/em> (paperback, 184 pages)<br>by Marc Silber<br>Mango Publishing Group<br>ISBN: 9781633537668<br>+/- $15 USD<br>Available as an e-book<br>Other optional materials (links to other books, YouTube videos, .pdfs) will be posted on a Google Site.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Ellen Foust is an award-winning Boston-based photographic artist and educator at the cutting edge of computational photography. Using only her iPhone’s camera, she creates striking landscapes and bold geometric compositions. She is known locally for her photographs of Newton’s Bullough’s Pond. Ellen serves on the Board of the Newton Art Association, co-chairs the Exhibition Committee of the Newton Camera Club, and shows her work in the Boston area at venues including the Griffin Museum of Photography, Bromfield Gallery, and Galatea Fine Art. She has mounted juried solo exhibitions at the Newton Free Library and Newton City Hall. To see her photos: www.ellenfoust.com; http://www.instagram.com/ellenfoustphotography"
+  },
+  {
+    "title": "What’s Old is New Again: Upcycled Books",
+    "code": "ART6-5b-Thu1-S27",
+    "subject": "ART",
+    "length": "5b",
+    "day": "Thursday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Kat Kirby",
+    "modality": "in-person",
+    "style": "Interactive and hands on creative learning.",
+    "prep": "Normally no prep time between classes unless you want to continue creating.",
+    "dates": "Apr 8 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "Let’s give old books a new story! Whether you bring a forgotten vintage book or a newer hardcover with a special meaning, you’ll learn how to transform it into a beautiful, functional, and completely personalized journal.\n\nIn this hands-on workshop, we’ll explore the art of upcycling and simple bookbinding. You’ll learn how to carefully deconstruct a hardcover book by removing its original text block, prepare and create new pages, and stitch them into the existing spine to build your very own journal. Along the way, you’ll discover how a little creativity and a few basic bookbinding techniques can turn an ordinary book cover into something extraordinary.\n\nOnce your journal is assembled, I'll share some of my favorite ways to add personality, charm, and creative possibilities to your pages. We'll explore techniques for making pockets, tip-ins, tuck spots, interactive elements, and other details that make each journal unique.\n\nWhat will you take home?\n\n• A handmade, one-of-a-kind journal created from a repurposed hardcover book.<br>• New skills in basic book deconstruction, page preparation, and simple bookbinding.<br>• Creative ideas and techniques for embellishing and personalizing journal pages.<br>• Inspiration for turning old books into meaningful keepsakes, art journals, memory books, or places to capture everyday thoughts.\n\nYou'll leave with a beautiful new treasure, the skills to continue creating on your own, and a fresh appreciation for the creative possibilities hidden inside old books. Give a forgotten book a new beginning—and make it your own!",
+    "notes": [],
+    "materials": "• Hardcover book, ideally 5” x 8”, with a spine no wider than 1.5”<br>• Bookbinding tools: Book awl, Bone folder, Large eye needle, waxed linen thread, large clips<br>• Scissors, ruler, pencil<br>• Glue stick<br>• A variety of papers, such as copy paper, mixed media, lined paper, vintage sheet music, book pages, yearbook pages, maps, magazine pages.<br>• About 12 pieces of copy paper or other plain paper if you wish to have some blank pages for journaling<br>• Optional if you have: Exacto knife and self-healing mat; washi tapes, sari ribbon or other ribbon<br>(If anyone wants a kit with everything needed, I can prepare one and send it for $50.00)",
+    "styleCat": "Hands-On",
+    "bio": "Kat grew up in a family that valued art and music and learned from an early age that creativity and self-expression are keys to a fulfilling life. Kat is a retired Board Certified, Registered Art Therapist (ATR-BC) who spent over 40 years using the arts to help people explore their creative voices as an alternative to traditional talking therapies. Since retiring in 2020, she offers workshops in collage, art journals, upcycled books, mixed media, and SoulCollage®. Kat’s rules are: • You can’t be wrong, and<br>• Have fun!"
+  },
+  {
+    "title": "Almost Autobiography: The Short Stories of Ben Lerner",
+    "code": "LIT5-5a-Thu1-S27",
+    "subject": "LIT",
+    "length": "5a",
+    "day": "Thursday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Judy Feldman",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "About 2 hours/week including several readings of a story and supplemental articles and videos.",
+    "dates": "Mar 4 - Apr 1",
+    "desc": "Ben Lerner: journalist, poet, novelist, critic, high school debate champion, is one of the most influential young writers of this century. He is a product of Topeka, Kansas and the Menninger Clinic, where his parents both worked as therapists. Although he has written numerous novels and poems, he has published only six short stories (and a one-page prose poem) in The <em>New Yorker<\/em> between 2012 and 2026. His fiction is about ordinary people in ordinary situations but is suffused with layers of thinking, remembering, ruminating, philosophizing, and wondering. It is at once profound and hilarious, emotional and uber-rational, intimate and strange.\n\nIn this course, we will do close reading of five of Ben Lerner's short stories, focusing on one story per week. We will examine the themes, characters, insights, and his appeal to the intellect and emotion of the reader. Each week there will be supplementary readings and videos about Lerner, his stories, and the styles of metafiction and autofiction. Although he uses metafictional and autofictional elements, his style is unique. Because he is a contemporary author, we will have the advantage of hearing him speak, on video, about his life and his writing and read some of his stories.",
+    "notes": [],
+    "materials": "All the stories, videos and supplementary readings will be available on the website here: https://sites.google.com/view/almostautobiography?usp=sharing&amp;pli=1&amp;authuser=0",
+    "styleCat": "More discussion",
+    "bio": "Judy Feldman joined BOLLI in 2023 after a 50-year career as a psychiatrist. She has taught continuing education courses and has led short story discussions in the BOLLI <em>New Yorker<\/em> group. Her previous course at BOLLI, co-taught with Ted Gilman, was \"Meditating with Murakai; an exploration of his short fiction.”"
+  },
+  {
+    "title": "Memoir Writing",
+    "code": "WRI2-10-Thu1-S27",
+    "subject": "WRI",
+    "length": "10",
+    "day": "Thursday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Linda Wolfson",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Each class member will be asked to write a 500-word piece each week using prompts provided by the SGL.",
+    "dates": "Mar 4 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "This class is a welcoming place for anyone interested in writing and telling their stories. We all commit to writing each week and bringing about 500 words to share aloud at each meeting. A prompt is offered for each class which can be used, reshaped or ignored. The prompts are only suggestions, sometimes a new way to shape the material you are working with. (Please note: Prompts and some participants change each term. Accordingly, past participants are most welcome.) We work together to encourage and support the efforts of each member of the group. Our response to writing is always based on listening generously, trying to understand what is being said in the writing. Because our work rests on coherence and trust, regular attendance is important. You don’t have to be a skilled writer to participate. You just have to be willing to explore and be supportive of others’ explorations. Participants’ comments about the course have always praised the power of the group, the value of hearing each other’s work, and the warm responses offered by the class.",
+    "notes": [],
+    "materials": "A set of prompts will be provided prior to the first class.",
+    "styleCat": "More discussion",
+    "bio": "Linda Wolfson holds a B.A. from University of Massachusetts, Boston and an M.S.W. from Boston University. As a Licensed Independent Clinical Social Worker, she worked in Hospice Care and in a mixed-income Assisted Living Facility. Her interest in writing dates back to childhood and has always been a consistent part of her life. Linda uses her group leadership skills to facilitate a safe and productive learning and sharing class environment."
+  },
+  {
+    "title": "The Symphony from Beethoven to Samuel Barber",
+    "code": "MUS6-5a-Thu1-S27",
+    "subject": "MUS",
+    "length": "5a",
+    "day": "Thursday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Jared Redmond",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "2-3 hours per week. Usually this consists of 3-4 musical pieces of short-moderate length, and 1 or 2 short readings.",
+    "dates": "Mar 4 - Apr 1",
+    "desc": "With Haydn and Mozart’s 3- and 4-movement conventions of the symphony genre already codified, Beethoven broke open the possibilities of the symphony in his landmark Ninth, featuring the famous “Ode to Joy.” What was the influence of this watershed work? How did many composers of following generations, from diverse backgrounds including France, Hungary, Poland, and the US, respond to Beethoven’s radical innovations in their own composing of symphonies?\n\nThrough deep listening and discussion, <em>The Symphony from Beethoven to Samuel Barber<\/em> explores precisely these questions. Each week will feature a “close listening” and analysis of one major work, and a brief look at contemporaneous pieces that contextualizes the work in its time. Did composers feel a new world of creative possibilities, or an “anxiety of influence” when composing symphonies after Beethoven? We will ask the obvious but fascinating question: <em>what’s in a<\/em> <em>(genre’s)<\/em> <em>name<\/em>? Post-Beethoven, is there always a meaningful difference between the symphony, a piece for large orchestra, and a symphonic poem? And by the 20th century, is it meaningful to call many symphonies a “symphony” at all?\n\nTaking Beethoven’s Ninth as our starting point, we will closely analyze or briefly reference Romantic and early 20th century works ranging from Saint-Saëns to Anton Bruckner, Brahms, Franz Liszt, the great Polish composer Karol Szymanowski, and the American composer Samuel Barber, gaining a deeper appreciation for the post-Beethoven repertoire, and a better understanding of the profound influence Beethoven’s late masterpiece continues to exert on music up to our present day.",
+    "notes": [],
+    "materials": "All reading materials will be emailed as PDFs or included in a Google Drive Folder shared with the entire class. All listening/viewing assignments will be given as links free on YouTube.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Jared Redmond is a pianist-composer and music theorist. He studied at U.C. Berkeley and Brandeis, where his Ph.D. project consisted of an in-depth study on the work of the Russian mystical composer Alexander Scriabin (1872-1915). Currently he devotes himself to teaching and research, while maintaining international activities as a composer and pianist. His interests include late Romantic music, musical Symbolism and Expressionism, music of the late 20th century avant-garde, trends in contemporary music, and Russian music of the turn of the century. Until recently, Jared taught in the composition and theory department of the Seoul National University School of Music."
+  },
+  {
+    "title": "Impressionism, Ballets, Boléros: The Music of Maurice Ravel",
+    "code": "MUS7-5b-Thu1-S27",
+    "subject": "MUS",
+    "length": "5b",
+    "day": "Thursday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Jared Redmond",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "2-3 hours per week (combined) of listening and reading. Usually this consists of 3-4 musical pieces of short-moderate length, and 1 or 2 short readings.",
+    "dates": "Apr 8 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "Maurice Ravel wrote some of the most beloved music in the classical canon. From his early days as a composer under the Symbolist and Impressionist influence of Claude Debussy and the art group “The Apaches” (<em>Les Apaches<\/em>) to his late years as an internationally lauded celebrity artist, his work spans many styles and genres, with many of his pieces performed daily worldwide today.\n\nThis course explores great masterpieces and lesser-known works of Ravel, ranging from his music for the piano, voice, and ballet, and his ties to the history and artistic movements of his time. Using Ravel as a lens through which to view the music culture and politics of the early 20th century, we will also discuss his relationship to major musical developments including exoticism, neoclassicism, and American jazz, as well as the profound influence on the arts of the first world war. Our discussions will raise questions posed by Ravel’s legendary body of work. Following the Romantics, must a great artist suffer to create? What is the role of academic education in the training of a modern composer? Does becoming a major artist require prodigious talent, or merely a razor-sharp technique and hard work?\n\nWe will consistently reference musical scores in class, and there will be some technical discussion of music in both course discussion and some (not all) readings. Although ability to read music will certainly help, it is not an absolute requirement! You are welcome to simply attend with your curiosity and ears open!",
+    "notes": [],
+    "materials": "All reading materials will be emailed as PDFs or included in a Google Drive Folder shared with the entire class. All listening/viewing assignments will be given as links free on YouTube.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Jared Redmond is a pianist-composer and music theorist. He studied at U.C. Berkeley and Brandeis, where his Ph.D. project consisted of an in-depth study on the work of the Russian mystical composer Alexander Scriabin (1872-1915). Currently he devotes himself to teaching and research, while maintaining international activities as a composer and pianist. His interests include late Romantic music, musical Symbolism and Expressionism, music of the late 20th century avant-garde, trends in contemporary music, and Russian music of the turn of the century. Until recently, Jared taught in the composition and theory department of the Seoul National University School of Music."
+  },
+  {
+    "title": "Listening Studies: Cross-Cultural Theory and Embodied Explorations",
+    "code": "SOC2-5b-Thu1-S27",
+    "subject": "SOC",
+    "length": "5b",
+    "day": "Thursday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Dara Bramson",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "20 pages/wk. Optional materials will be provided for those wanting to explore more deeply.",
+    "dates": "Apr 8 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "Far more than the passive reception of sound, listening is a culturally specific experience that shapes how we see ourselves, connect with others, and engage with the world around us. This course is an opportunity to explore listening in our everyday lives from theoretical and practical perspectives. We will engage with foundational works on listening, including those that outline types, ethical dimensions, and its relationship with healing. We will explore this even more expansively through Deep Listening, an experiential practice developed by late composer Pauline Oliveros in the 1970s. We will discuss cross-cultural listening, particularly in the doctor-patient relationship, and consider cross-cultural differences in the way people communicate experiences of illness, health, and healing through the lens of medical anthropology. The course has an experiential component of short exercises to explore listening both in theory and in practice. The goal is to enrich everyday interactions through mindful engagement with the various dimensions of listening.",
+    "notes": [],
+    "materials": "All materials will be provided electronically on a class website.",
+    "styleCat": "More discussion",
+    "bio": "Dara Bramson is a medical anthropologist and Postdoctoral Research Associate at the NSF Center for Braiding Indigenous Knowledges and Science at UMass Amherst. She completed her PhD in cultural anthropology at Tulane University, MA in sociocultural anthropology at Columbia University, and formerly worked as a journalist after undergraduate studies in communications at Florida International University. She conducted ethnographic fieldwork as a Fulbright Scholar in India (2022-2023) and Poland (2011-2012) and continues ongoing research on cross-cultural approaches to coexistence and healing. Dara is a certified facilitator of Deep Listening, a communal practice developed by late composer Pauline Oliveros in the 1970s."
+  },
+  {
+    "title": "The Birth Of Modernism in Bohemian Paris",
+    "code": "ART1-10-Thu2-S27",
+    "subject": "ART",
+    "length": "10",
+    "day": "Thursday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Nancy Alimansky",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "3 hours/week 30 to 50 pages of reading/week. Study questions to answer. Some additional articles to read. Various short videos to watch.",
+    "dates": "Mar 4 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "When Picasso first arrived in Paris in 1900 he found a group of progressive artists living and working in Montmartre. During the next ten years he met and befriended artists who would revolutionize 20th century art. In this course we will study the experimental work of Picasso, Matisse, Cezanne, Braque, Derain, Vlaminck and Modigliani. There will be a particular focus on how these artists influenced each other and on the conflicts that arose among them. We will also consider the important contribution that Gertrude Stein and her family made during this movement. The class time will be divided between discussion and lecture. We will look at images, some of which have been referenced in the text; using the reading and supplementary materials as background, we will analyze the content, composition, color, value, and other design principles. By the end of the course, participants should have a better understanding of the modernist movement, greater insight into the lives of the various artists and a deeper appreciation of the work.\n\n<em>Regular attendance is strongly encouraged. If you plan to miss more than three consecutive sessions, please consider another choice.<\/em>",
+    "notes": [],
+    "materials": "<em>In Montmartre, Picasso, Matisse and the Birth of Modernist Art<\/em> by Sue Roe.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "This will be Nancy Alimansky’s 32nd teaching experience at BOLLI. For 26 years she was an Associate Professor at Lesley University teaching management and technology as well as studio art. For three years she was a docent at the Davis Museum at Wellesley College. Nancy has a B.A. from Wellesley College, an MAT from Harvard Graduate School of Education and an MBA from Boston College. She has been a professional artist for more than 35 years."
+  },
+  {
+    "title": "William Faulkner's Greatest Novel",
+    "code": "LIT4-10-Thu2-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Thursday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Vince Canzoneri",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "Three to four hours, including 25-50 pages of dense text per week, supplemented by relevant short stories and critical essays on such topics as Faulkner’s narrative voices, his use of Haitian history, and view of New Orleans race-relations.",
+    "dates": "Mar 4 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "If university professors of English are polled to name the greatest American novel, they usually pick <em>Moby Dick.<\/em> No surprise there; but if <em>history<\/em> professors are asked the same question, most say <em>Absalom, Absalom!<\/em> by William Faulkner. If a surprising number of good readers have never read <em>Absalom, Absalom!<\/em> it may be because it’s a “difficult” book – its first sentence is 122 words long, the second 157, and many critics say it can’t be absorbed with just one reading. Its tale spans Southern history from 1807 to 1910, as told (and absorbed) by at least four narrators, each of variable reliability. In the end, it’s both an essay on what we can really know about the past and an attempt by the South’s greatest writer to tell the South about itself.\n\nThe course will involve close reading of the text, supplemented by materials contained in the Norton Critical Edition. If the course succeeds, we’ll all feel more comfortable reading other difficult texts such as <em>Light in August<\/em> and <em>The Sound and the Fury<\/em>; and we’ll be ready to take our second crack at <em>Absalom, Absalom!<\/em>",
+    "notes": [],
+    "materials": "<em>Absalom, Absalom!<\/em>, the Norton Critical Edition edited by Susan Scott Parrish, published by W. W. Norton &amp; Company in 2023, ISBN 9780393422580, available in paperback on Amazon",
+    "styleCat": "More discussion",
+    "bio": "Vince Canzoneri is a retired lawyer, formerly specializing in intellectual property and high-tech trade law. He was raised in Kansas as the cellist in a family string quartet, came East to study history in college, and once scratched out a living as a pop-culture critic. He has led courses in history and popular literature underlying “The Civil War in American Memory”, short stories illustrating “William Faulkner’s Civil War”, and four plays written in 1599, “A Year in the Life of William Shakespeare”. He has enjoyed teaching this same course in the fall of 2026."
+  },
+  {
+    "title": "Toni Morrison’s <em>Beloved<\/em>: Exploring America’s Haunted Racial History",
+    "code": "LIT7-5a-Thu2-S27",
+    "subject": "LIT",
+    "length": "5a",
+    "day": "Thursday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Joshua Frank",
+    "modality": "in-person",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "The course will require 2-3 hours of reading time.",
+    "dates": "Mar 4 - Apr 1",
+    "desc": "In this course we will read Toni Morrison’s novel, <em>Beloved<\/em>, which tells the story of the haunted aftermath of an enslaved mother’s traumatic escape from slavery in Kentucky to Cincinnati in 1855. Using literary, historical and psychoanalytic lenses to guide us, we will consider whether current national policy “<em>uplifting public monuments that remind Americans of our extraordinary heritage”<\/em> risks suppressing difficult elements of our racial history that we ought to confront. Morrison’s masterwork explores the limits of human capacity to heal the scars of the past.\n\nIn our five sessions we will explore the historical traumas that inspired the novel, how those traumas are passed down from one generation to the next, and the tension between our wish to remember the past and our desire to forget the difficult elements of our history. We will place Morrison’s work in the literary pantheon of writers -- from William Faulkner to Jesmyn Ward -- who have explored how our racial history continues to haunt us. As novelist Sari Wilson wrote of <em>Beloved in 2025,<\/em> “Morrison does not hide the horrors of slavery, but she shows us something else: we are trauma, <em>and<\/em> we are healing. There <em>is<\/em> the possibility to make beauty from the unspeakable.” As a nation, how are we currently balancing the need to remember our racial past, with the need to forget and move on? In our need to forget, do we risk unnecessarily continuing to pass on these traumas to future generations? Do we risk missing opportunities to heal?",
+    "notes": [],
+    "materials": "<em>Beloved<\/em> by Toni Morrison, Vintage edition, 2004, ISBN: 1-4000-3341-1",
+    "styleCat": "More discussion",
+    "bio": "Joshua Frank worked as an educator for twenty-eight years in public schools--sixteen as a teacher, and twelve as an administrator. He completed his undergraduate education at UMass/Amherst, and received Master’s degrees from UMass/Boston and the Harvard Graduate School of Education. His areas of special interest include fostering positive, effective teacher-student relationships, and promoting cultural competence and equity in schools."
+  },
+  {
+    "title": "The Future of the Constitution",
+    "code": "HG4-5b-Thu2-S27",
+    "subject": "HG",
+    "length": "5b",
+    "day": "Thursday",
+    "period": "Period 2",
+    "time": "11:10 AM-12:35 PM",
+    "sgl": "Joshua Frank",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "The course will require 1.5-2 hours of prep time per week. We will read one chapter (about 30 pages) per week. There will also be agendas that require 2-4 pages of reading before class.",
+    "dates": "Apr 8 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "As we have all witnessed increased political polarization over the past generation, the Constitution is routinely cited to support opposite policies and visions of what the United States is and should be. How do we make sense of these contradictions? Jill Lepore’s 2025 <em>We the People<\/em> explores in detail the 18th-century philosophical underpinnings of the Constitution, its evolution, and the effectiveness of the Constitutional Amendment as an engine of that change over time. We will read and discuss selected chapters, as well as curated passages from other chapters to understand and evaluate Lepore’s argument that the Amendment process has been a failure that still poses dangers to our future.\n\nOur sessions will explore different definitions of freedom. We will analyze how the Constitution was formed, with particular emphasis on the debate over how it might be amended. How has the evolution of Supreme Court interpretation of the Constitution interacted with the amendment process over time? We will trace Lepore’s account of the tilt toward “originalism” over the past 40 years, and consider the real-world implications for the present and the future. Lastly, we will trace Lepore’s description of “the End of Amendment,” the lack of any new amendment since 1973, and the dangers she argues come with the lack of amendment. Where are “we the people” headed under this Constitution we can’t amend?",
+    "notes": [],
+    "materials": "<em>We the People<\/em> by Jill Lepore",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Joshua Frank worked as an educator for twenty-eight years in public schools--sixteen as a teacher, and twelve as an administrator. He completed his undergraduate education at UMass/Amherst, and received Master’s degrees from UMass/Boston and the Harvard Graduate School of Education. His areas of special interest include fostering positive, effective teacher-student relationships, and promoting cultural competence and equity in schools."
+  },
+  {
+    "title": "Frank Lloyd Wright and the Architects He Inspired",
+    "code": "ART7-10-Thu3-S27",
+    "subject": "ART",
+    "length": "10",
+    "day": "Thursday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Carl Lazarus",
+    "modality": "in-person",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "1-2 hours per week",
+    "dates": "Mar 4 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "More than sixty-five years after his death, Frank Lloyd Wright is still one of America’s best-known architects. He designed more than 800 buildings, of which 446 were completed, some in the 21st century. He also designed every aspect of his buildings: furniture, stained glass, dinnerware, even plantings. Wright pioneered the Prairie School of Architecture, the Usonian house, and open floor plans. His ideas of Organic Architecture and green buildings resonate today. His genius and creativity were matched only by his ego: “Early in life, I had to choose between honest arrogance and hypocritical humility. I chose honest arrogance and have seen no occasions to change.” Arrogance certainly, honesty less so. In this course we will look at both his works and his tumultuous life, the influences that shaped him and how he inspired and influenced such twentieth century architects as Rudolph Schindler, Richard Neutra, John Lautner, Aaron Green, Antonin Raymond and others. We’ll see how Wright’s desire to bring beautiful but affordable housing to the middle class worked out, and how others took up the challenge. Slides and videos of his and his followers' most interesting buildings, many of astonishing beauty, will help us find common themes in these works.\n\nIf there is sufficient interest, there will be an optional outing to tour two Wright houses in Manchester, NH.",
+    "notes": [],
+    "materials": "<em>Frank Lloyd Wright<\/em>, Bruce Brooks Pfeiffer and Peter Gossel, Taschen, 45th Edition. Although it is 500 pages, 75% of it is pictures",
+    "styleCat": "More lecture",
+    "bio": "Carl Lazarus studied chemistry at Yale and biochemistry at Brandeis, and subsequently studied computer science at MIT and made his career in information technology. He wrote software and managed software development for the health care industry, and later managed various online services. He has been a lifelong fan of Frank Lloyd Wright’s architecture, visiting numerous Wright buildings around the US and also following other modern architects. Carl has led a variety of BOLLI courses starting in 2015, including climate change mitigation, the creation of the Internet, and Man vs. Microbes."
+  },
+  {
+    "title": "Hemingway in the Twenties: Making It New",
+    "code": "LIT2-10-Thu3-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Thursday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Charlie Berman",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "2 to 3 hours per week",
+    "dates": "Mar 4 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "The central aim of this course is to examine Ernest Hemingway’s development as a writer of fiction in the 1920s. The course will first look at his involvement in the cultural and creative avant-garde environment of Paris during the early years of the decade. It will then examine his fiction from the mid-twenties, focusing in particular on <em>The Sun Also Rises<\/em> (1926), the novel that catapulted him to international fame. Finally, the course will consider his fiction toward the end of the decade, paying special attention to <em>A Farewell to Arms<\/em> (1929), a work deeply rooted in Hemingway’s personal experience and inner life. At the time of his arrival in Paris, in December 1921, Hemingway was, at age 22, a recent hire as a foreign correspondent for the <em>Toronto<\/em> <em>Star<\/em>, with virtually no experience as a literary craftsman. By the time he left Paris, in 1928, in addition to numerous pieces of reportage for the <em>Star<\/em> and the aforementioned novels, he had published the much-praised short story collections <em>In Our Time<\/em> (1925) and <em>Men Without Women<\/em> (1928) and had achieved, at the age of 30, a high level of literary fame and distinction. In the process, he had responded to the advice and prodding of his most enthusiastic supporter, Ezra Pound, whose clarion call—“Make It New!”—permeated the literary atmosphere of Paris. Through a close reading of his greatest works from the twenties, this course will consider the ways in which Hemingway did indeed make it new.",
+    "notes": [],
+    "materials": "• Ernest Hemingway, <em>The Sun Also Rises: A Norton Critical Edition<\/em>, Edited by Michael Thurston, 2022. ISBN 978-0393656008<br>• Ernest Hemingway, <em>A Farewell to Arms<\/em>, The Hemingway Library Edition, Scribner, 2014. ISBN 978-1-4767-6452-8<br>• Short stories from Hemingway’s <em>In Our Time<\/em> and <em>Men Without Women<\/em>, sketches from <em>A Moveable Feast<\/em>, letters by Hemingway and Agnes von Kurowsky, interpretive essays, and historical materials will be provided on the course website.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Charlie Berman retired in June of 2024 after teaching in college and high school for more than 50 years. During his years as an English professor at the American College of Switzerland and an AP History teacher at Newton Country Day School, he taught many courses that examined the ways in which literature, history, and the arts intersect and reflect one another. In particular, he emphasized how works of literature and art express, either explicitly or implicitly, contemporaneous values, social conditions, and political attitudes and developments. Charlie received his B.A. from Johns Hopkins University and his M.A. from Northeastern University."
+  },
+  {
+    "title": "Contemporary Art in Boston: Continuing Adventures and Explorations",
+    "code": "ART11-5b-Thu3-S27",
+    "subject": "ART",
+    "length": "5b",
+    "day": "Thursday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Diane Winkelman",
+    "modality": "in-person",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "One hour per week using the Google Site for video presentations and readings.",
+    "dates": "Apr 8 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "In this course we will explore contemporary art through four guided museum visits and a classroom session introducing the art and artists of greater Boston. Together, we will consider how artists since the 1960s have challenged familiar ideas about what art can be, what materials it can use, and how viewers experience it.\n\nOur opening session, at 51 Sawyer Road, will introduce contemporary art, including conceptual art, performance art, and installation art. We will examine artists with Boston connections, including Sneha Shrestha, Alison Croney Moses, and Sonia Almeida, and discuss the role of the ICA’s James and Audrey Foster Prize in recognizing Boston-area artists.\n\nWe will then visit the Institute of Contemporary Art/Boston (ICA), MassArt Art Museum (MAAM), the Rose Art Museum at Brandeis, and the MIT List Visual Arts Center. Each guided tour will be followed by a group discussion, offering opportunities to compare responses, ask questions, and connect the exhibitions with ideas introduced in class.",
+    "notes": [
+      "Special note: Because these are museum visits, the class may last longer than the scheduled time."
+    ],
+    "materials": "Some of the museums will have limited entrance fees or suggested donations.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Diane Winkelman is a retired speech language pathologist who grew up in Brooklyn. She spent many teenage years with friends exploring New York City’s many museums. After moving to Boston, her art museum exploration expanded to Massachusetts and New England. Diane has led several five-week BOLLI courses that focus on the visual arts. She is eager to share what she has learned about contemporary art in Boston and continue to learn with the group."
+  },
+  {
+    "title": "Life Imitates Art: The Autobiographical Experience in Words and Images",
+    "code": "LIT12-10-Thu3-S27",
+    "subject": "LIT",
+    "length": "10",
+    "day": "Thursday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Susan Michalczyk",
+    "modality": "online",
+    "style": "More facilitated discussion than lecture.",
+    "prep": "2-3 hours, to allow for time to view films and read selected literature.",
+    "dates": "Mar 4 - May 20 (No class Apr 22, Apr 29)",
+    "desc": "Long before and long after the “me generation,” telling one’s story, explaining one’s life, has held a recurring place in individual and societal narratives. Whose story deserves memorializing? What are the most effective ways of sharing someone’s personal story? The power of autobiography and biography has universal appeal, since the earliest accounts recorded in cave paintings.\n\nThroughout our 10-week course, we will explore ways in which the written genre is transformed and reinterpreted through film with discussions of both artistic approaches. Beginning with selections from film critic Roger Ebert’s memoir, <em>Life Itself<\/em>, and its adaptation into film, the course will revolve around a selection of classic and contemporary films and literary works of the 20th century with an occasional nod to earlier works from the tradition.\n\nOur exploration will take us through <em>Cinema Paradiso<\/em>, Tornatore’s childhood memories and homage to film; <em>Labyrinth of Lies<\/em>, the next generation’s encounter in 1958 with Germany’s Nazi past; <em>Testament of<\/em> <em>Youth<\/em>, Vera Brittain’s WWI memoir; <em>If on a Winter’s Night a Traveler,<\/em> Calvino’s tribute to reading; and Camus’ existential re-interpretation of <em>The Myth of Sisyphus<\/em>. Members will also be invited to share their personal life-story favorites from literature and film.\n\nQuestions to consider: Is the author’s original narrative enhanced or diminished as the director recreates the life story? How effective are filmmakers in persuading audiences to recognize themselves within a range of cultural and historical frameworks? Does the message of telling “my” story remain relevant to others today to connect personal and universal experiences?",
+    "notes": [],
+    "materials": "All materials will be provided by email (links/attachments). Readings include short stories, selected book chapters, and film reviews. Films are available free or for a nominal fee.",
+    "styleCat": "More discussion",
+    "bio": "Susan Michalczyk earned a B.A. and M.A. from Boston College and a Ph.D. from Harvard after which she joined the Arts and Sciences Honors Program at Boston College, serving as Assistant Director and faculty member through 2025. Her interdisciplinary approach in teaching, documentary filmmaking, and publications focuses on literature and the arts through the lens of social justice. She has served in many advisory, mentoring, and leadership roles with students and faculty (American Association of University Professors), and in 2025 received the Atlantic Coast Conference UNITE award in recognition of contributions to promoting unity, racial equity, and social justice."
+  },
+  {
+    "title": "The Writing on the Wall: Graffiti and Street Art in Israel",
+    "code": "ART12-5a-Thu3-S27",
+    "subject": "ART",
+    "length": "5a",
+    "day": "Thursday",
+    "period": "Period 3",
+    "time": "2:10-3:35 PM",
+    "sgl": "Maya Yehezkel",
+    "modality": "online",
+    "style": "Roughly the same amount of lecture and discussion.",
+    "prep": "1 hour",
+    "dates": "Mar 4 - Apr 1",
+    "desc": "Walls talk, if you know how to listen. In Israel, where nearly everything is up for debate, the walls have become one of the most honest places to see what people really think. Graffiti and street art capture (a) humor and protest, (b) identity and memory, and (c) hope and fear, often long before these feelings reach the news.\n\nIn this course, we will learn to read these walls together. We will start with the basic language and techniques of graffiti, travel virtually through the streets of Tel Aviv and Jerusalem, and continue to voices from the margins, including Arab citizens of Israel, Ultra-Orthodox Jews, and communities in Israel’s periphery. We will end with a session on Israel’s walls since October 7. Along the way, we will meet some of the artists behind the works and discuss the questions they raise about art, public space, and Israeli society.\n\nAs an artist who studied graffiti and street art at Bezalel Academy of Art, and a tour guide who has been exploring Israel’s streets since 2008, I will share a rich collection of images along with the stories behind them. No background in art is needed, just curiosity. By the end of the course, you will never look at a wall the same way again.",
+    "notes": [],
+    "materials": "We will use digital images, YouTube videos, and online resources. All materials will be provided on a class website or by email links.",
+    "styleCat": "Balanced Lecture/Discussion",
+    "bio": "Maya Yehezkel is an Israeli multidisciplinary artist, certified tour guide, and public speaker. She holds a B.Des in Visual Communication from Bezalel Academy of Art, where she focused on graffiti and street art, and an M.A. with honors in Jewish Peoplehood Studies from the University of Haifa. Since 2008, she has guided groups throughout Israel, blending cultural insight with artistic storytelling. Her sand art has gained international recognition and is featured in her book <em>Sand Woman TLV<\/em>. Since October 2023, she has documented art across Israel and lectured on creativity in times of crisis, including a 2023 U.S. tour."
+  },
+  {
+    "title": "Mapping the Symphony: Sound, Place, and Social Change",
+    "code": "MUS2-5a-Fri1-S27",
+    "subject": "MUS",
+    "length": "5a",
+    "day": "Friday",
+    "period": "Period 1",
+    "time": "9:30-10:55 AM",
+    "sgl": "Gil Harel",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "2 hours per week",
+    "dates": "Mar 5 - Apr 9 (No class Mar 26)",
+    "desc": "This course traces the history of the symphony as a living response to place, power, and social change. Moving from the courts and concert halls of eighteenth-century Mannheim and Vienna to the national schools of the nineteenth century, the sprawling metropolises of the fin de siècle, and the globalized musical world of the twentieth and twenty-first centuries, we will examine how geography and historical forces continually reshaped symphonic form.\n\nStudents will explore landmark works by Haydn, Mozart, Beethoven, Brahms, Tchaikovsky, Dvořák, Mahler, Shostakovich, and others. We will look at the patronage systems, revolutions, nationalisms, industrial and urban transformations, wars, migrations, and technological shifts that gave these works meaning. Through listening and score study, students will see how cities, empires, audiences, and ideologies determined what a symphony could sound like, who it was for, and what it could say. The result is a geographic and sociological history of one of Western music’s most enduring genres.",
+    "notes": [],
+    "materials": "Reading and listening will be assigned in the class syllabus",
+    "styleCat": "More lecture",
+    "bio": "Gil Harel (PhD, Brandeis University) is an award-winning musicologist and composer whose interests include styles ranging from western art music to contemporary musical theater. Previously, he served on the faculty at CUNY Baruch College (where he was awarded the prestigious Presidential Excellence Award for Distinguished Teaching). Currently, he is Full Professor of Music at CT State Naugatuck Valley, where he conducts the college chorale, a cappella ensemble, teaches music history and theory, and serves as musical director of theater productions."
+  },
+  {
+    "title": "Great Artists In American Roots Music: Roots and Branches",
+    "code": "MUS1-10-Fri2-S27",
+    "subject": "MUS",
+    "length": "10",
+    "day": "Friday",
+    "period": "Period 2",
+    "time": "10:30 AM-12:00 PM",
+    "sgl": "Taylor Ackley",
+    "modality": "online",
+    "style": "More lecture than facilitated discussion.",
+    "prep": "Less than an hour a week",
+    "dates": "Mar 5 - May 21 (No class Mar 26, Apr 23)",
+    "desc": "This class is an online continuation of the popular Great Artists in American Roots Music series and is appropriate for both new and returning students. It also incorporates discussions from the Fall 2026 course, “Branching Out,” to consider the impact and influence of American roots music on artists across a range of genres.\n\nFrom its birth amid the rapid changes in American culture during the early years of the 20th century, country music has continually appealed to people from diverse backgrounds who feel left behind by a rapidly changing world. As a result, country and roots music have exerted an influence far beyond the genres with which we typically associate them. Stretching across country and folk music to blues and rock 'n' roll, this course will examine how great artists have engaged with country music and its traditions.\n\nEach session of Great Artists in American Roots Music will feature a dynamic mix of lecture, performance, and discussion. We will move beyond a historical survey of American roots music to focus on the individual stories and artistic development of particular artists, including Johnny Cash, Joni Mitchell, the Beatles, and Billy Strings.",
+    "notes": [
+      "Please note the day and time."
+    ],
+    "materials": "Readings will be drawn from scholarly literature, the popular press and artist biographies and will be provided in PDF format or as links to digital content. Listening will be provided in the form of a YouTube Playlist.",
+    "styleCat": "More lecture",
+    "bio": "Taylor Ackley is a scholar, composer, and performer of American Roots music. He holds a PhD and Masters Degrees in Composition and Ethnomusicology from Stony Brook University. After a decade teaching at universities including Brandeis as Assistant Professor of Music, Taylor is now Program Director of North Valley Music School in Whitefish, Montana. A singer and multi-instrumentalist who has performed widely at concert halls and festivals, Taylor has released four albums (4Tay Records and Mandolin Heritage Records). He has presented at national and international scholarly conferences, and his writing has appeared through MIT Press, Equinox Publishing, and <em>Popular Music History<\/em>."
+  }
+];
+
+// Subject setup
+const usedSubjects = [...new Set(courses.map(c=>c.subject))].sort();
+document.getElementById('total-count').textContent = courses.length;
+document.getElementById('subject-count').textContent = usedSubjects.length;
+
+// Subject filter buttons
+const subjBtns = document.getElementById('subj-btns');
+usedSubjects.forEach(s => {
+  const sc = subjectConfig[s];
+  const btn = document.createElement('button');
+  btn.className = 'fbtn'; btn.dataset.type = 'subject'; btn.dataset.val = s;
+  btn.textContent = s;
+  btn.style.cssText = `border-color:${sc.dot};color:${sc.text}`;
+  btn.onclick = () => toggle(btn);
+  subjBtns.appendChild(btn);
+});
+
+// Build grid
+const grid = document.getElementById('grid');
+function makeCard(c, idx) {
+  const sc = subjectConfig[c.subject] || subjectConfig.LIT;
+  const lc = lengthConfig[c.length] || lengthConfig["10"];
+  const mKey = (c.modality||'').toLowerCase().includes('person') ? 'in-person' : 'online';
+  const mc = modalityConfig[mKey];
+  const dayShort = dayAbbr[c.day] || c.day || '—';
+  const perShort = periodAbbr[c.period] || c.period || '—';
+
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.subject = c.subject;
+  card.dataset.length = c.length;
+  card.dataset.modality = mKey;
+  card.dataset.day = c.day || '';
+  card.dataset.period = c.period || '';
+  card.dataset.style = c.styleCat || '';
+  card.dataset.idx = idx;
+  card.onclick = () => openModal(idx);
+
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="subj-icon" style="background:${sc.bg}">${sc.emoji}</div>
+      <div class="card-info">
+        <div class="card-title">${c.title}</div>
+        <div class="card-sgl">${c.sgl}</div>
+      </div>
+    </div>
+    <div class="card-schedule">
+      <span class="sched-day">${dayShort}</span>
+      <span class="sched-dot">·</span>
+      <span>${perShort}</span>
+      <span class="sched-dot">·</span>
+      <span class="sched-time">${c.time || ''}</span>
+    </div>
+    <div class="card-badges">
+      <span class="badge" style="background:${sc.bg};color:${sc.text}">${sc.label}</span>
+      <span class="badge" style="background:${lc.bg};color:${lc.text}">${lengthLabel[c.length]||c.length}</span>
+      <span class="badge" style="background:${mc.bg};color:${mc.text}">${mKey==='in-person'?'In-person':'Online'}</span>
+    </div>
+    <div class="card-btn">📄 Full description</div>
+  `;
+  return card;
+}
+courses.forEach((c, idx) => grid.appendChild(makeCard(c, idx)));
+
+// Build "By day and period" view
+const byday = document.getElementById('byday');
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const PERIODS = ['Period 1','Period 2','Period 3','Evening'];
+const lenOrder = {"10":0,"5a":1,"5b":2};
+DAYS.forEach(d => {
+  const dc = courses.map((c,i)=>[c,i]).filter(([c])=>c.day===d);
+  if (!dc.length) return;
+  const dayEl = document.createElement('section');
+  dayEl.className = 'day-block'; dayEl.dataset.day = d;
+  dayEl.innerHTML = `<h2 class="day-head">${d}</h2>`;
+  PERIODS.forEach(p => {
+    const pc = dc.filter(([c])=>c.period===p).sort((a,b)=>lenOrder[a[0].length]-lenOrder[b[0].length]);
+    if (!pc.length) return;
+    const times = [...new Set(pc.map(([c])=>c.time))].join(', ');
+    const pEl = document.createElement('div');
+    pEl.className = 'period-block';
+    pEl.innerHTML = `<h3 class="period-head"><span>${p}</span><span class="ptime">${times}</span><span class="pcount"></span></h3>`;
+    const g = document.createElement('div'); g.className = 'grid';
+    pc.forEach(([c,i]) => g.appendChild(makeCard(c, i)));
+    pEl.appendChild(g); dayEl.appendChild(pEl);
+  });
+  byday.appendChild(dayEl);
+});
+
+// View tabs
+function setView(v) {
+  const all = v === 'all';
+  document.getElementById('grid').hidden = !all;
+  document.getElementById('byday').hidden = all;
+  document.getElementById('tab-all').classList.toggle('active', all);
+  document.getElementById('tab-day').classList.toggle('active', !all);
+  document.getElementById('tab-all').setAttribute('aria-selected', all);
+  document.getElementById('tab-day').setAttribute('aria-selected', !all);
+}
+
+// Modal
+function openModal(idx) {
+  const c = courses[idx];
+  const sc = subjectConfig[c.subject] || subjectConfig.LIT;
+  const lc = lengthConfig[c.length] || lengthConfig["10"];
+  const mKey = (c.modality||'').toLowerCase().includes('person') ? 'in-person' : 'online';
+  const mc = modalityConfig[mKey];
+  const dayShort = dayAbbr[c.day] || c.day;
+  const perShort = periodAbbr[c.period] || c.period;
+
+  document.getElementById('modal-title').textContent = c.title;
+
+  const meta = document.getElementById('modal-meta');
+  meta.innerHTML = `
+    <span class="badge" style="background:${sc.bg};color:${sc.text};font-size:11px;padding:3px 8px">${sc.emoji} ${sc.label}</span>
+    <span class="badge" style="background:${lc.bg};color:${lc.text};font-size:11px;padding:3px 8px">${lengthLabel[c.length]||c.length}</span>
+    <span class="badge" style="background:${mc.bg};color:${mc.text};font-size:11px;padding:3px 8px">${mKey==='in-person'?'🏛 In-person':'💻 Online'}</span>
+    <span class="badge" style="background:#f4f6f9;color:#002D62;font-size:11px;padding:3px 8px;font-weight:700">${dayShort} · ${perShort} · ${c.time}</span>
+    <span class="badge" style="background:#f4f6f9;color:#666;font-size:11px;padding:3px 8px">${c.dates}</span>
+  `;
+
+  const descParas = c.desc.split('\n\n').map(p => `<p>${p}</p>`).join('');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-sgl">Study Group Leader: ${c.sgl}</div>
+    ${(c.notes||[]).map(n => `<div class="modal-note">${n}</div>`).join('')}
+    <div class="modal-section">
+      <div class="modal-section-title">Description</div>
+      ${descParas}
+    </div>
+    <div class="modal-row">
+      <div class="modal-section">
+        <div class="modal-section-title">Leadership Style</div>
+        <p>${c.style}</p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-title">Preparation Time</div>
+        <p>${c.prep}</p>
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Course Materials</div>
+      <p>${c.materials}</p>
+    </div>
+    <div class="modal-section" style="margin-top:16px;padding-top:14px;border-top:1px solid #eee">
+      <div class="modal-section-title">About the Study Group Leader</div>
+      <p>${c.bio || 'Biography not available.'}</p>
+    </div>
+    <div class="modal-section" style="margin-top:12px;padding-top:10px;border-top:1px solid #eee">
+      <p style="font-size:10.5px;color:#999">Course code: ${c.code}</p>
+    </div>
+  `;
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+// Filters
+const active = {subject:null, length:null, modality:null, day:null, period:null, style:null};
+function toggle(btn) {
+  const type = btn.dataset.type, val = btn.dataset.val;
+  const wasActive = active[type] === val;
+  document.querySelectorAll(`.fbtn[data-type="${type}"]`).forEach(b => { b.classList.remove('active'); b.style.fontWeight='500'; b.style.background='#fff'; });
+  active[type] = wasActive ? null : val;
+  if (!wasActive) {
+    btn.classList.add('active'); btn.style.fontWeight='700';
+    const sc = subjectConfig[val];
+    btn.style.background = sc ? sc.bg : '#f0f4fb';
+  }
+  applyFilters();
+}
+function clearAll() {
+  Object.keys(active).forEach(k => active[k]=null);
+  document.querySelectorAll('.fbtn').forEach(b => { b.classList.remove('active'); b.style.fontWeight='500'; b.style.background='#fff'; });
+  applyFilters();
+}
+function applyFilters() {
+  const searchTerm = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.card').forEach(card => {
+    const inGrid = card.parentElement === grid;
+    const c = courses[parseInt(card.dataset.idx)];
+    const filterMatch = (!active.subject || active.subject === card.dataset.subject)
+               && (!active.length || active.length === card.dataset.length)
+               && (!active.modality || active.modality === card.dataset.modality)
+               && (!active.day || active.day === card.dataset.day)
+               && (!active.period || active.period === card.dataset.period)
+               && (!active.style || active.style === card.dataset.style);
+    const searchMatch = !searchTerm || [
+      c.title, c.sgl, c.desc, (c.notes||[]).join(' '), c.bio, c.materials, c.style, c.prep, c.dates, c.code, c.subject
+    ].some(f => (f||'').toLowerCase().includes(searchTerm));
+    const show = filterMatch && searchMatch;
+    card.classList.toggle('hidden', !show);
+    if (show && inGrid) visible++;
+  });
+  document.querySelectorAll('.period-block').forEach(pb => {
+    const n = pb.querySelectorAll('.card:not(.hidden)').length;
+    pb.classList.toggle('hidden', n === 0);
+    pb.querySelector('.pcount').textContent = n + (n === 1 ? ' course' : ' courses');
+  });
+  document.querySelectorAll('.day-block').forEach(db => db.classList.toggle('hidden', !db.querySelector('.period-block:not(.hidden)')));
+  document.getElementById('count-row').textContent = visible === courses.length ? `Showing all ${visible} courses` : `Showing ${visible} of ${courses.length} courses`;
+}
+applyFilters();
+</script>
+</body>
+</html>
