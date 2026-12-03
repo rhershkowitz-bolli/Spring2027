@@ -1544,6 +1544,7 @@ function makeCard(c, idx) {
       <span class="badge" style="background:${sc.bg};color:${sc.text}">${sc.label}</span>
       <span class="badge" style="background:${lc.bg};color:${lc.text}">${lengthLabel[c.length]||c.length}</span>
       <span class="badge" style="background:${mc.bg};color:${mc.text}">${mKey==='in-person'?'In-person':'Online'}</span>
+      <span class="badge" style="background:#fff;color:#5a6472;border:1px solid #cfd6df;font-weight:600;letter-spacing:.02em">${c.code}</span>
     </div>
     <div class="card-btn">📄 Full description</div>
   `;
