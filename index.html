@@ -1611,7 +1611,7 @@ function openModal(idx) {
   const descParas = c.desc.split('\n\n').map(p => `<p>${p}</p>`).join('');
 
   document.getElementById('modal-body').innerHTML = `
-    <div class="modal-sgl">Study Group Leader: ${c.sgl}</div>
+    <div class="modal-sgl">Study Group Leader: ${c.sgl}<br><span style="font-weight:400;color:#555">Course code: ${c.code}</span></div>
     ${(c.notes||[]).map(n => `<div class="modal-note">${n}</div>`).join('')}
     <div class="modal-section">
       <div class="modal-section-title">Description</div>
@@ -1634,9 +1634,6 @@ function openModal(idx) {
     <div class="modal-section" style="margin-top:16px;padding-top:14px;border-top:1px solid #eee">
       <div class="modal-section-title">About the Study Group Leader</div>
       <p>${c.bio || 'Biography not available.'}</p>
-    </div>
-    <div class="modal-section" style="margin-top:12px;padding-top:10px;border-top:1px solid #eee">
-      <p style="font-size:10.5px;color:#999">Course code: ${c.code}</p>
     </div>
   `;
 
